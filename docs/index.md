@@ -106,7 +106,7 @@ pixi run serve   # Open http://localhost:8090
 ## End-to-End Architecture
 
 ```{mermaid}
-flowchart LR
+flowchart TD
     PPLX["Perplexity Portable Computer<br/>PPLX 27B Local Harness"] --> SKILLS["Design Skill Library<br/>skills/*/SKILL.md (6 skills)"]
     SKILLS --> CLI["framecraft CLI<br/>Compact JSON (<450 tok)"]
     CLI --> INGEST["Local Media Intelligence<br/>ffprobe · silencedetect · Whisper"]
