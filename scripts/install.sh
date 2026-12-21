@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PYTHON_BIN="${PYTHON_BIN:-python3}"
+if command -v pixi >/dev/null 2>&1 && [ "${FRAMECRAFT_USE_VENV:-0}" != "1" ]; then
+  echo "==> Installing FrameCraft workspace via Pixi..."
+  pixi install
+  echo "Installed via Pixi. Run: pixi run smoke-test"
+  exit 0
+fi
 
+PYTHON_BIN="${PYTHON_BIN:-python3}"
 if [ ! -d ".venv" ]; then
   "$PYTHON_BIN" -m venv .venv
 fi
 
 .venv/bin/pip install --upgrade pip >/dev/null
 .venv/bin/pip install -e .
-echo "Installed project-slug into .venv. Activate with: source .venv/bin/activate"
+echo "Installed framecraft into .venv. Activate with: source .venv/bin/activate"

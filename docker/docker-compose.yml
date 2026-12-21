@@ -1,10 +1,25 @@
 services:
-  sphinx-docs:
+  app:
     build:
-      context: .
-      dockerfile: Dockerfile.docs
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: runtime
+    ports:
+      - "8090:8090"
+    volumes:
+      - ../media:/app/media
+      - ../outputs:/app/outputs
+    environment:
+      - FRAMECRAFT_MODE=sim
+      - FRAMECRAFT_BACKEND=open
+
+  docs:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: docs
     ports:
       - "8000:8000"
     volumes:
-      - ../:/src  # Live sync your local docs with the container
-    command: sphinx-autobuild docs docs/_build/html --host 0.0.0.0 --port 8000
+      - ../:/app
+    command: ["pixi", "run", "-e", "docs", "docs-serve"]
