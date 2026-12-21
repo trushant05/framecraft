@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FrameCraft — One-Page Contest Brief</title>
+<style>
+  @page { size: letter; margin: 0.42in 0.48in; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 8.5in;
+    padding: 0.35in 0.42in;
+    background: #050505;
+    color: #f4f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.38;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #a78bfa;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+  .eyebrow {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a78bfa;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18pt;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .tagline {
+    margin: 2px 0 0 0;
+    font-size: 8.8pt;
+    color: #b4b4c4;
+  }
+  .meta-box {
+    background: #0b0b0e;
+    border: 1px solid #1e1e26;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 7.8pt;
+    min-width: 245px;
+  }
+  .meta-box div { margin-bottom: 2px; }
+  .meta-box strong { color: #c4b5fd; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card {
+    background: #0b0b0e;
+    border: 1px solid #1e1e26;
+    border-radius: 7px;
+    padding: 9px 11px;
+  }
+  h2 {
+    margin: 0 0 5px 0;
+    font-size: 10pt;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  p { margin: 0 0 5px 0; }
+  ul { margin: 0; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .stage {
+    background: #0e0e15;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 6px;
+    padding: 6px 7px;
+    text-align: center;
+  }
+  .stage-num { font-size: 7pt; color: #a78bfa; font-weight: 700; text-transform: uppercase; }
+  .stage-title { font-size: 8.3pt; font-weight: 700; color: #ffffff; margin: 1px 0; }
+  .stage-sub { font-size: 7.2pt; color: #9a9aa8; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+    background: #0b0b0e;
+    border: 1px solid #1e1e26;
+  }
+  th, td {
+    padding: 4.5px 7px;
+    border-bottom: 1px solid #1e1e26;
+    text-align: left;
+  }
+  th {
+    background: #12121a;
+    color: #c4b5fd;
+    font-weight: 700;
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 7.4pt;
+    font-weight: 700;
+    background: rgba(118, 185, 0, 0.16);
+    color: #a3e635;
+    border: 1px solid rgba(118, 185, 0, 0.4);
+  }
+  .footer {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #8e8e9c;
+    border-top: 1px solid #1e1e26;
+    padding-top: 5px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.8pt;
+    color: #c4b5fd;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      color: #111116;
+      padding: 0;
+    }
+    .header { border-bottom-color: #6d28d9; }
+    .eyebrow, h2, .stage-num { color: #6d28d9; }
+    h1, .stage-title { color: #09090b; }
+    .tagline, .stage-sub, .footer { color: #4b5563; }
+    .meta-box, .card, .stage, table {
+      background: #f9fafb;
+      border-color: #d1d5db;
+    }
+    .meta-box strong, code { color: #5b21b6; }
+    th { background: #ede9fe; color: #4c1d95; }
+    th, td { border-bottom-color: #e5e7eb; }
+    .pill { background: #ecfccb; color: #3f6212; border-color: #84cc16; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="eyebrow">Dell Pro Precision × NVIDIA × Perplexity Portable Computer Hackathon · Entry #3</div>
+      <h1>FrameCraft</h1>
+      <p class="tagline">Local-First Agentic Video Editing &amp; Motion-Graphics Ecosystem (OpenTimelineIO · Adobe CC · NVENC / Remotion)</p>
+    </div>
+    <div class="meta-box">
+      <div><strong>Target Hardware:</strong> Dell Pro Max Mobile · RTX PRO 5000 (24 GB)</div>
+      <div><strong>Local AI Stack:</strong> Perplexity Portable Computer (<code>PPLX 27B</code>)</div>
+      <div><strong>Cloud Execution:</strong> None — <strong>0 cloud credits · 0 uploads</strong></div>
+      <div><strong>Repository:</strong> github.com/trushant05/framecraft</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>1. What It Does</h2>
+      <p>
+        FrameCraft turns raw talking-head and screen-capture clips into platform-ready <strong>16:9 YouTube</strong> and
+        <strong>9:16 Instagram Reels</strong> masters completely offline. Orchestrated by <code>PPLX 27B</code> over a
+        6-skill Design Library, it trims silences, syncs word-level kinetic captions, applies parameterized motion
+        graphics, validates Reels UI safe zones, and outputs <strong>both</strong> native <strong>Adobe Premiere Pro /
+        After Effects</strong> projects and instant local <strong>NVENC/FFmpeg + Remotion</strong> MP4 renders via a
+        zero-CDN Obsidian Web Studio (<code>:8090</code>).
+      </p>
+    </div>
+    <div class="card">
+      <h2>2. Problem Solved &amp; Target User</h2>
+      <ul>
+        <li><strong>Who:</strong> Solo YouTube creators, technical founders, devrel teams, and small studios publishing 16:9 + 9:16 video.</li>
+        <li><strong>Pain Point:</strong> 4–8 hours/video lost on repetitive silence cuts, caption styling, lower thirds, <code>-14 LUFS</code> audio ducking, and captions obscured by Instagram's bottom 380 px / right 140 px UI chrome.</li>
+        <li><strong>Why Local RTX PRO 5000:</strong> Zero NDA camera footage uploaded, zero per-minute SaaS credits, native Premiere/AE timelines on local NVMe, and dedicated NVENC silicon + 24 GB VRAM for <code>PPLX 27B</code> + Whisper.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <div class="stage">
+      <div class="stage-num">Stage 1</div>
+      <div class="stage-title">6 Design Skills</div>
+      <div class="stage-sub">Editorial, Captions, MG, LUT/LUFS, Adobe</div>
+    </div>
+    <div class="stage">
+      <div class="stage-num">Stage 2</div>
+      <div class="stage-title">Local Ingest</div>
+      <div class="stage-sub">ffprobe · silencedetect · Whisper beats</div>
+    </div>
+    <div class="stage">
+      <div class="stage-num">Stage 3</div>
+      <div class="stage-title">OTIO + Spec IR</div>
+      <div class="stage-sub">5-track timeline · ASS/SRT · safe-zone gate</div>
+    </div>
+    <div class="stage">
+      <div class="stage-num">Stage 4A</div>
+      <div class="stage-title">Adobe CC Bridge</div>
+      <div class="stage-sub">Premiere xmeml v4 · UXP · AE .jsx / aerender</div>
+    </div>
+    <div class="stage">
+      <div class="stage-num">Stage 4B</div>
+      <div class="stage-title">Open Local Render</div>
+      <div class="stage-sub">h264_nvenc / libx264 · Remotion · Studio UI</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:10px;">
+    <h2>3. Technical Architecture Highlights</h2>
+    <ul>
+      <li><strong>Compact <code>PPLX 27B</code> CLI:</strong> 10 deterministic subcommands (<code>status</code>, <code>list-skills</code>, <code>generate-sample</code>, <code>ingest</code>, <code>plan-edit</code>, <code>validate-safe-zones</code>, <code>export-adobe</code>, <code>render</code>, <code>run</code>, <code>serve</code>) returning bounded &lt;450-token JSON with strict <code>--confirm</code> safety gates on hardware / Adobe CC live dispatch.</li>
+      <li><strong>Deterministic Reels Safe-Zone Engine:</strong> Enforces Instagram 9:16 bounds (<code>x ∈ [60, 940]</code>, <code>y ∈ [250, 1540]</code>) and YouTube 16:9 title-safe margins across every caption and motion overlay with optional <code>--auto-fix</code> clamping.</li>
+      <li><strong>Dual Backends + Zero-CDN Studio UI:</strong> Seamless <code>--backend open</code> (auto <code>h264_nvenc</code> → <code>libx264</code> fallback, <code>loudnorm -14 LUFS</code>, sidechain music ducking, Remotion v4) and <code>--backend adobe</code> (valid Premiere FCP7 XML, Premiere UXP panel, AE ExtendScript) unified in a pure-black <code>0.0.0.0:8090</code> editor.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Measured Verification Results (<code>bash scripts/smoke_test.sh</code> · 0 Cloud Credits)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Verification Dimension</th>
+          <th>Cloud SaaS / Manual Baseline</th>
+          <th>FrameCraft Measured Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cloud Credits &amp; Raw Footage Uploads</td>
+          <td>$20–$80/mo · 100% uploaded to cloud</td>
+          <td><span class="pill">0 Credits · 0 Bytes Uploaded</span></td>
+        </tr>
+        <tr>
+          <td>Local Ingest &amp; Silence Jump-Cut (8.0s A-Roll)</td>
+          <td>Manual waveform razor cuts</td>
+          <td><strong>3 silences (2.15 s) auto-trimmed</strong> → 6.35 s edit (3 clips, 22 words)</td>
+        </tr>
+        <tr>
+          <td>Safe-Zone Gate (16:9 YouTube &amp; 9:16 Reels)</td>
+          <td>Post-upload visual discovery</td>
+          <td><span class="pill">PASS</span> 0 violations across 12 elements on both 16:9 &amp; 9:16</td>
+        </tr>
+        <tr>
+          <td>Adobe CC Connector (<code>export-adobe</code>)</td>
+          <td>Manual Premiere/AE setup</td>
+          <td>Valid <code>xmeml v4</code> XML (3 clips, 8 markers) + AE <code>.jsx</code> (8 keyframes)</td>
+        </tr>
+        <tr>
+          <td>16:9 YouTube MP4 Render (1920×1080)</td>
+          <td>Cloud render queue (2–5 min)</td>
+          <td><strong>1,722 ms (3.72× realtime)</strong> · h264/aac · 261 KB · -14 LUFS + ducking</td>
+        </tr>
+        <tr>
+          <td>9:16 IG Reels MP4 Render (1080×1920)</td>
+          <td>Full vertical re-edit</td>
+          <td><strong>1,890 ms (3.39× realtime)</strong> · h264/aac · 283 KB · burned ASS captions</td>
+        </tr>
+        <tr>
+          <td>Quality &amp; Reproducibility Gates</td>
+          <td>—</td>
+          <td><strong>8/8 unit tests PASS</strong> · Pixi 0.63 + Docker · Sphinx <code>-W</code> 0 warnings</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>Quickstart: <code>pixi install &amp;&amp; pixi run smoke-test &amp;&amp; pixi run serve</code></span>
+    <span>Apache License 2.0 · Trushant Adeshara (2026)</span>
+  </div>
+</body>
+</html>

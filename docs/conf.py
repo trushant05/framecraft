@@ -11,11 +11,11 @@ sys.path.insert(0, SRC_DIR)
 
 # -- Project information -----------------------------------------------------
 
-project = "Project Name"
+project = "FrameCraft"
 author = "Trushant Adeshara"
 copyright = f"{datetime.now().year}, {author}"
 github_user = "trushant05"
-repo_slug = "project-slug"
+repo_slug = "framecraft"
 repo_url = f"https://github.com/{github_user}/{repo_slug}"
 
 version_file = os.path.join(ROOT_DIR, "VERSION")

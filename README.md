@@ -1,135 +1,93 @@
-# Project Name
+# FrameCraft
 
-> Short one-sentence description of what this standalone project builds and solves.
+> Local-first agentic video editing & motion-graphics ecosystem uniting a modular Design Skill Library, OpenTimelineIO IR, licensed Adobe Premiere Pro / After Effects connectors, Remotion React studio, and NVIDIA NVENC / FFmpeg local rendering on **Dell Pro Max Mobile (RTX PRO 5000, 24 GB VRAM)** with **Perplexity Portable Computer (`PPLX 27B`)**.
 
-[![Docs](https://img.shields.io/badge/docs-Sphinx%20Book%20Dark-38bdf8?style=flat-square)](https://trushant05.github.io/project-slug/)
+[![Docs](https://img.shields.io/badge/docs-Sphinx%20Book%20Dark-a78bfa?style=flat-square)](https://trushant05.github.io/framecraft/)
+[![Pixi](https://img.shields.io/badge/pixi-0.63%2B-38bdf8?style=flat-square)](pixi.toml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-e4e4e7?style=flat-square)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-76b900?style=flat-square)](LICENSE)
 
----
-
-## Table of Contents
-
-1. [Start a New Project From This Template](#start-a-new-project-from-this-template)
-2. [Quick Test Without Hardware (60 Seconds)](#quick-test-without-hardware-60-seconds)
-3. [Pure-Black UI Theme & Built-In Components](#pure-black-ui-theme--built-in-components)
-4. [Local Documentation Preview & GitHub Pages](#local-documentation-preview--github-pages)
-5. [AI Agent Onboarding](#ai-agent-onboarding)
-6. [Repository Structure](#repository-structure)
-7. [License & Citation](#license--citation)
+**Zero cloud credits · Zero SaaS video subscriptions · Zero raw footage uploaded.**
 
 ---
 
-## Start a New Project From This Template
+## 60-Second Quickstart (Pixi or Docker)
 
-This repository is configured to be used as a **standalone GitHub Template** (one dedicated repository per project):
-
-1. Click **Use this template → Create a new repository** on GitHub.
-2. Clone your new repository and run the 1-command hydrator to rename placeholders (`Project Name`, `project-slug`, `project_pkg`, `project-cli`, `skills/project-skill`) and sync the accent theme across code, docs, Mermaid diagrams, and the SVG logo:
+### Option A: Pixi (Recommended — Linux, macOS, Windows)
 
 ```bash
-python3 scripts/init_project.py \
-  --name "My Project Name" \
-  --slug "my-project-name" \
-  --pkg "my_project_name" \
-  --cli "my-project-cli" \
-  --tagline "Concise one-sentence description of what this project builds and solves." \
-  --github-user "trushant05" \
-  --accent cyan
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run smoke-test   # Generates sample A-roll, trims silence, validates Reels safe zones, exports XML/JSX & renders 16:9 + 9:16 MP4s
+pixi run serve        # Launches Obsidian Local Studio Web Editor at http://localhost:8090
 ```
 
-### Hydrator Options
-
-| Flag | Default | Description |
-| :--- | :--- | :--- |
-| `--name` | *(required)* | Display title in docs, hero banner, README, and brief. |
-| `--slug` | Derived from `--name` | GitHub repo slug & pip distribution name. |
-| `--pkg` | Snake-case `--slug` | Importable Python package directory under `src/`. |
-| `--cli` | `<slug>-cli` | Console entrypoint declared in `pyproject.toml`. |
-| `--tagline` | Template placeholder | One-sentence summary across README, docs, and `SKILL.md`. |
-| `--github-user` | `trushant05` | GitHub owner username for repo/docs links. |
-| `--accent` | `cyan` | Dark-theme accent preset: `cyan`, `nvidia`, `silver`, or `violet`. |
-| `--dry-run` | `false` | Preview all file updates and renames without writing changes. |
-
----
-
-## Quick Test Without Hardware (60 Seconds)
-
-Every project built from this template defaults to a deterministic **zero-hardware simulation path (`--mode sim`)** alongside a guarded **`--mode hardware --confirm`** driver boundary:
-
-```bash
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
-bash scripts/install.sh
-bash scripts/smoke_test.sh
-```
-
-To connect real hardware, copy `.env.example` to `.env`, set your device endpoints/secrets (never commit `.env`), and run:
-
-```bash
-project-cli status --mode hardware
-project-cli run --mode hardware --confirm
-```
-
----
-
-## Pure-Black UI Theme & Built-In Components
-
-The bundled Sphinx Book Theme site is customized in [docs/source/_static/css/custom.css](docs/source/_static/css/custom.css) and [docs/source/_static/js/responsive-nav.js](docs/source/_static/js/responsive-nav.js) for modern engineering documentation across desktop, tablet, and mobile screens:
-
-- **Obsidian Pure-Black Dark Mode (Default):** `#050505` canvas, `#0B0B0E` elevated surfaces, subtle `#1E1E26` borders, `Inter` + `JetBrains Mono` typography, `github-dark` syntax highlighting, and a clean monochrome light-mode toggle.
-- **4 One-Line Accent Presets:** Swap `--brand-accent` in `custom.css` (or pass `--accent` to `init_project.py`) between **Ice Cyan** (`#38BDF8`), **NVIDIA Green** (`#76B900`), **Monochrome Silver** (`#E4E4E7`), and **Electric Violet** (`#A78BFA`).
-- **Mobile & Tablet Ready:** Slide-over primary navigation drawer (`< 960px`) and right-hand "On This Page" TOC drawer (`< 1200px`) with close buttons, blurred backdrop dismiss, automatic horizontal table scroll wrappers, and zero horizontal overflow on phone viewports.
-- **Obsidian Mermaid Diagrams:** Native `sphinxcontrib-mermaid` diagrams styled with dark `#0E0E15` rounded cards, accent borders/arrowheads, pill-bordered edge labels, and fullscreen zoom—with `pydata-sphinx-theme`'s dark invert filter disabled.
-- **Full Sphinx Book Theme Content Blocks** *(see `docs/source/usage/components.md` for live examples)*:
-  - Semantic **Admonitions** (`note`, `tip`, `important`, `warning`, `danger`)
-  - **Global Synced Platform Tabs** (`Linux` / `macOS` / `Windows` via `:sync-group: platform`—pick your OS once and every command across the entire site switches and persists in `localStorage`, plus supports `?platform=windows` / `?platform=macos` deep links)
-  - **Collapsible Dropdowns & Toggle Buttons** (`{dropdown}`, `:class: dropdown`, and `sphinx-togglebutton` `{toggle}`)
-  - **Hover Cards, Responsive Grids, Translucent Dark Badges, Buttons & `{kbd}` Shortcuts**
-  - **Tufte Margin Notes (`{margin}`), Boxed Sidebars (`{sidebar}`), Epigraphs (`{epigraph}`), and `:class: full-width` Callouts**
-  - **Live Python API Autodoc** wired directly to `src/project_pkg/` (`docs/source/api/index.md`)
-
----
-
-## Local Documentation Preview & GitHub Pages
-
-### Option A: Local Python Virtual Environment
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r docker/requirements.txt
-
-# Strict zero-warning static build
-sphinx-build -b html -E -a -W --keep-going docs docs/_build/html
-
-# Live auto-reloading preview at http://localhost:8000
-sphinx-autobuild docs docs/_build/html --port 8000
-```
-
-### Option B: Docker Compose
+### Option B: Docker Compose (App `:8090` + Live Docs `:8000`)
 
 ```bash
 cd docker
 docker compose up --build
 ```
 
-### Automatic GitHub Pages Deployment
+### Option C: Standard Python + System FFmpeg
 
-Pushing to `main` triggers [.github/workflows/documentation.yml](.github/workflows/documentation.yml), which verifies the build on pull requests and publishes `docs/_build/html` to the `gh-pages` branch on pushes to `main`.
-
-Enable hosting once in GitHub under **Settings → Pages → Build and deployment → Deploy from a branch → `gh-pages` / `/ (root)`**.
+```bash
+FRAMECRAFT_USE_VENV=1 bash scripts/install.sh
+bash scripts/smoke_test.sh
+```
 
 ---
 
-## AI Agent Onboarding
+## Core Architecture
 
-Read **[AGENTS.md](AGENTS.md)** first when using a coding agent (Antigravity, Claude Code, Codex, Cursor, or Perplexity Portable Computer) to populate a newly instantiated repository. It documents:
+1. **Modular Design & Motion-Graphics Skill Library (`skills/`):**
+   - `skills/framecraft/SKILL.md` — Master `PPLX 27B` orchestrator skill.
+   - `skills/editorial-director/SKILL.md` — Hook → Problem → Proof → Payoff story arc, `-30 dB` silence jump-cuts, J/L-cut pacing, and `16:9` / `9:16` UI safe-zone pixel rules.
+   - `skills/kinetic-typography/SKILL.md` — Word-synced caption presets (`hormozi-bold`, `apple-keynote`, `tech-minimal`) compiled to `.ass`, Remotion, and After Effects.
+   - `skills/motion-graphics/SKILL.md` — Parameterized components (`lower_third`, `glass_stat_callout`, `split_screen`, `code_terminal_reveal`, `progress_bar`, `punch_in_zoom`, `sfx_cue`).
+   - `skills/color-and-sound/SKILL.md` — `-14 LUFS` EBU R128 loudness normalization, `-18 dB` dialogue sidechain music ducking, and dark technical FFmpeg color grades.
+   - `skills/adobe-bridge/SKILL.md` — Licensed Premiere Pro (`xmeml v4` XML + UXP plugin) and After Effects (`.jsx` + headless `aerender`) automation.
+2. **Local Media Intelligence (`src/framecraft/ingest.py`):** Runs local `ffprobe`, `ffmpeg silencedetect`, energy beat detection, optional local `faster-whisper`, and deterministic synthetic sample generation (`framecraft generate-sample`).
+3. **Universal Timeline IR & Safe-Zone Gate (`timeline.py`, `motion_spec.py`):** Emits OpenTimelineIO-compatible 5-track `timeline.otio.json` + `motion_spec.json` + `.ass`/`.srt`/chapters and mathematically enforces Instagram Reels (`9:16`) safe bounds (`250 px` top, `380 px` bottom, `140 px` right rail, `60 px` left margin).
+4. **Dual Execution Backends:**
+   - **`--backend open` (Default `--mode sim`):** Local FFmpeg hardware renderer auto-selecting NVIDIA `h264_nvenc` on RTX PRO 5000 with automatic `libx264` fallback + synced **Remotion React/TypeScript Studio** (`remotion/`).
+   - **`--backend adobe` (Licensed Adobe Creative Cloud):** Real Premiere Pro FCP7 XML (`xmeml v4`), Premiere Pro UXP panel (`adobe/premiere-uxp/`), After Effects ExtendScript (`adobe/after-effects/apply_motion_spec.jsx`), and `--confirm`-gated `aerender` bridge.
+5. **Obsidian Local Studio Web Editor (`src/framecraft/webapp.py`, `0.0.0.0:8090`):** Zero external CDNs; multi-track visual scrubber (`V1`–`V3`, `A1`–`A2`), `16:9` / `9:16` Instagram safe-zone overlay toggle, Design Skill Library browser, live `motion_spec.json` viewer, and one-click Adobe export / MP4 render.
 
-- The 1-command `init_project.py` hydration protocol and sentinel placeholders,
-- Where to implement source modules, dual sim/hardware drivers, tests, and optional agent `SKILL.md` bundles,
-- Theme/Sphinx conventions (including Mermaid edge-label quoting and `sphinx-design` card syntax),
-- Mandatory verification commands before committing.
+---
+
+## Adobe Creative Cloud Setup Guide (`--backend adobe`)
+
+```bash
+# 1. Stage Premiere Pro FCP7 XML + After Effects ExtendScript + UXP bridge queue
+pixi run framecraft export-adobe \
+  --timeline outputs/demo/timeline_16x9.otio.json \
+  --spec outputs/demo/motion_spec_16x9.json \
+  --output-dir outputs/demo/adobe
+
+# 2. Optional: live dispatch to local aerender / desktop queue (requires explicit --confirm)
+pixi run framecraft export-adobe \
+  --timeline outputs/demo/timeline_16x9.otio.json \
+  --spec outputs/demo/motion_spec_16x9.json \
+  --output-dir outputs/demo/adobe --dispatch --confirm
+```
+
+- **Premiere Pro UXP Plugin:** Load `adobe/premiere-uxp/manifest.json` in Adobe UXP Developer Tool while `pixi run serve` is running (`http://127.0.0.1:8090/api/adobe/queue`).
+- **After Effects:** Run `outputs/demo/adobe/after_effects_16x9.jsx` or `adobe/after-effects/apply_motion_spec.jsx` via **File → Scripts → Run Script File...** (or headless `aerender`).
+
+---
+
+## Measured Verification Metrics (`--mode sim`)
+
+| Check | Measured Output |
+| :--- | :--- |
+| Silence Detection (`8.0s` sample A-roll) | `3` silences detected (`2.15 s` trimmed → `6.35 s` edit, `3` cuts, `22` words) |
+| Safe-Zone Validation (`16:9` & `9:16`) | **PASS** — `0` violations across `12` elements (both YouTube & IG Reels) |
+| Premiere Pro XML + AE JSX Export | Valid `xmeml v4` (`3` clips, `8` markers) + AE `.jsx` (`8` keyframes) |
+| `16:9` YouTube MP4 (`1920×1080`, `h264`/`aac`) | **`1,722 ms`** (`3.72×` realtime, `libx264`, `-14 LUFS`, sidechain ducking, ASS captions) |
+| `9:16` IG Reels MP4 (`1080×1920`, `h264`/`aac`) | **`1,890 ms`** (`3.39×` realtime, `libx264`, `-14 LUFS`, sidechain ducking, ASS captions) |
+| Cloud Credits Used | **`0`** |
 
 ---
 
@@ -137,47 +95,27 @@ Read **[AGENTS.md](AGENTS.md)** first when using a coding agent (Antigravity, Cl
 
 ```text
 .
-├── AGENTS.md                           # AI agent onboarding & population guide
-├── README.md                           # Project landing page (this file)
-├── LICENSE                             # Apache 2.0 license
-├── VERSION                             # SemVer string read automatically by docs/conf.py
-├── pyproject.toml                      # Python package metadata, deps & CLI entrypoint
-├── .env.example                        # Local hardware endpoints/secrets template
-├── .github/workflows/documentation.yml # PR build check + main -> gh-pages deploy
-├── docker/                             # requirements.txt, Dockerfile.docs, docker-compose.yml
-├── scripts/
-│   ├── init_project.py                 # 1-command template hydrator
-│   ├── install.sh                      # 1-command local virtual environment setup
-│   └── smoke_test.sh                   # Zero-hardware CLI & safety-gate smoke test
-├── src/project_pkg/                    # Core Python package, compact JSON CLI & sim/hardware drivers
-├── skills/project-skill/SKILL.md       # Optional local AI harness skill template
-├── brief/one_page_brief.md             # Optional 1-page executive/hackathon brief template
-├── tests/test_smoke.py                 # Pytest smoke suite
-└── docs/
-    ├── conf.py                         # Dark-default Sphinx Book config + autodoc + Mermaid
-    ├── index.md                        # Standalone project homepage (Hero, Capabilities, Mermaid)
-    └── source/
-        ├── _static/css/custom.css      # Pure-black Obsidian theme, drawers, UI blocks & Mermaid CSS
-        ├── _static/js/responsive-nav.js # Mobile/tablet slide-over drawers & table scroll wrapper
-        ├── _static/images/logo.svg     # Geometric dark brand mark & favicon
-        ├── overview/                   # Problem statement, benchmarks, architecture & changelog
-        ├── getting_started/            # Multi-OS installation, quickstart & troubleshooting
-        ├── usage/                      # CLI reference, examples & Obsidian UI Components showcase
-        ├── api/                        # Auto-generated Python API docs (`src/project_pkg`)
-        └── references/                 # BibTeX citation & licenses
+├── pixi.toml                              # Pixi 0.63 workspace (default, adobe, remotion, docs)
+├── pyproject.toml                         # Package metadata & `framecraft` console script
+├── skills/                                # 6 modular Design & Motion-Graphics SKILL.md files
+├── src/framecraft/
+│   ├── cli.py / core.py                   # Compact <450-token JSON CLI & safety-gated orchestrator
+│   ├── skills.py                          # Modular skill parser & safe-zone/caption/color registries
+│   ├── ingest.py                          # ffprobe, silencedetect, beats, Whisper & sample synth
+│   ├── timeline.py / motion_spec.py       # OpenTimelineIO IR, ASS/SRT/chapters & safe-zone gate
+│   ├── exporters/{premiere_xml,ae_jsx}.py # Premiere Pro xmeml v4 & After Effects ExtendScript
+│   ├── drivers/{open_render,adobe_bridge,sim,hardware}.py
+│   └── webapp.py                          # Zero-CDN Obsidian Studio Web Editor (:8090)
+├── adobe/
+│   ├── premiere-uxp/                      # Premiere Pro v25+ UXP plugin (manifest, UI, bridge.js)
+│   └── after-effects/apply_motion_spec.jsx
+├── remotion/                              # Remotion v4 React/TypeScript starter studio
+├── docker/                                # Multi-target Pixi Dockerfile + docker-compose.yml
+├── brief/                                 # 1-page hackathon brief (Markdown + print-ready HTML)
+├── tests/                                 # Unit & end-to-end verification tests
+└── docs/                                  # Pure-black Obsidian Sphinx Book documentation
 ```
 
----
+## License
 
-## License & Citation
-
-Released under the [Apache License 2.0](LICENSE). Third-party documentation theme licenses are archived under [docs/licenses](docs/licenses).
-
-```bibtex
-@misc{adeshara2026projectslug,
-  author = {Trushant Adeshara},
-  title  = {Project Name},
-  year   = {2026},
-  url    = {https://github.com/trushant05/project-slug}
-}
-```
+Released under the [Apache License 2.0](LICENSE).

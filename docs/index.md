@@ -1,18 +1,21 @@
-# Project Name
+# FrameCraft
 
 ```{raw} html
 <div class="portfolio-hero">
   <div class="hero-eyebrow">
     <span class="hero-dot"></span>
-    Standalone Project · v0.1.0 · Apache 2.0
+    Dell Pro Max Mobile · NVIDIA RTX PRO 5000 (24 GB) · PPLX 27B Local · Apache 2.0
   </div>
-  <div class="hero-title">Project Name</div>
+  <div class="hero-title">FrameCraft</div>
   <p class="hero-subtitle">
-    Short one-sentence description of what this standalone project builds and solves.
+    Local-first agentic video editing &amp; motion-graphics ecosystem uniting a modular Design Skill Library,
+    OpenTimelineIO IR, licensed Adobe Premiere Pro / After Effects connectors, Remotion React studio, and
+    NVENC/FFmpeg local rendering — 0 cloud credits, 0 footage uploaded.
   </p>
   <div class="hero-actions">
-    <a class="btn-modern-primary" href="source/getting_started/quickstart.html">Quickstart &rarr;</a>
+    <a class="btn-modern-primary" href="source/getting_started/quickstart.html">60s Quickstart &rarr;</a>
     <a class="btn-modern-ghost" href="source/overview/architecture.html">Architecture</a>
+    <a class="btn-modern-ghost" href="source/usage/index.html">CLI &amp; Studio UI</a>
     <a class="btn-modern-ghost" href="source/api/index.html">API Reference</a>
   </div>
 </div>
@@ -23,41 +26,41 @@
 :::::{grid} 1 1 3 3
 :gutter: 3
 
-::::{grid-item-card} Core Capability 01
+::::{grid-item-card} Modular Design Skill Library
 :class-card: project-card
 
-Replace with the primary technical capability, algorithm, or workflow that makes **Project Name** unique.
+Six extensible `SKILL.md` specifications govern story-arc pacing, silence jump-cuts, kinetic caption presets (`hormozi-bold`, `apple-keynote`, `tech-minimal`), parameterized motion overlays, `-14 LUFS` mastering, and Instagram Reels `9:16` UI safe-zone enforcement.
 
 :::{card-footer}
-{bdg-primary}`Core` {bdg-success}`Local-First`
+{bdg-primary}`6 Skills` {bdg-success}`Reels Safe`
 :::
 ::::
 
-::::{grid-item-card} Zero-Hardware Verification
+::::{grid-item-card} Dual Adobe CC & Open Backends
 :class-card: project-card
 
-Ships with a deterministic `--mode sim` backend so reviewers and CI can verify the full pipeline without physical hardware.
+Compile one universal `timeline.otio.json` + `motion_spec.json` directly into **Adobe Premiere Pro** (`xmeml v4` XML + UXP plugin) and **After Effects** (`.jsx` + `aerender`), or render playable `16:9` & `9:16` MP4s locally via **NVIDIA NVENC / FFmpeg** and **Remotion**.
 
 :::{card-footer}
-{bdg-primary}`Reproducible` {bdg-secondary}`--mode sim`
+{bdg-primary}`Premiere + AE` {bdg-secondary}`NVENC / libx264`
 :::
 ::::
 
-::::{grid-item-card} Guarded Hardware Execution
+::::{grid-item-card} Interactive Obsidian Local Studio
 :class-card: project-card
 
-Clean driver boundary (`--mode hardware`) with explicit `--confirm` safety gating and compact JSON CLI output.
+Self-contained zero-CDN Web Editor (`0.0.0.0:8090`) with 5-track timeline scrubbing (`V1`–`V3`, `A1`–`A2`), toggleable `9:16` Instagram safe-zone overlays, Design Skill Library browser, live `motion_spec.json` inspection, and one-click export/render.
 
 :::{card-footer}
-{bdg-primary}`Hardware Ready` {bdg-secondary}`Safety Gate`
+{bdg-primary}`0 Cloud Credits` {bdg-secondary}`PPLX 27B Ready`
 :::
 ::::
 
 :::::
 
-## 60-Second Quickstart
+## 60-Second Quickstart (`--mode sim`)
 
-Select your operating system once—every command block across the documentation updates automatically.
+Select your operating system once — every command block across the documentation updates automatically.
 
 ::::{tab-set}
 :sync-group: platform
@@ -66,10 +69,11 @@ Select your operating system once—every command block across the documentation
 :sync: linux
 
 ```bash
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
-bash scripts/install.sh
-bash scripts/smoke_test.sh
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run smoke-test
+pixi run serve   # Open http://localhost:8090
 ```
 :::
 
@@ -77,10 +81,11 @@ bash scripts/smoke_test.sh
 :sync: macos
 
 ```zsh
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
-bash scripts/install.sh
-bash scripts/smoke_test.sh
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run smoke-test
+pixi run serve   # Open http://localhost:8090
 ```
 :::
 
@@ -88,28 +93,29 @@ bash scripts/smoke_test.sh
 :sync: windows
 
 ```powershell
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e .
-project-cli status --mode sim
-project-cli run --mode sim
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run demo-render
+pixi run serve   # Open http://localhost:8090
 ```
 :::
 
 ::::
 
-## System Overview
+## End-to-End Architecture
 
 ```{mermaid}
 flowchart LR
-    IN[User / Agent Prompt] --> CLI[project-cli<br/>Compact JSON CLI]
-    CLI --> CORE[project_pkg.core<br/>Workflow + Safety Gate]
-    CORE --> SIM[drivers.sim<br/>Zero-Hardware Mode]
-    CORE --> HW[drivers.hardware<br/>Physical Hardware Mode]
-    SIM --> OUT[Structured JSON & Reports]
-    HW --> OUT
+    PPLX["Perplexity Portable Computer<br/>PPLX 27B Local Harness"] --> SKILLS["Design Skill Library<br/>skills/*/SKILL.md (6 skills)"]
+    SKILLS --> CLI["framecraft CLI<br/>Compact JSON (<450 tok)"]
+    CLI --> INGEST["Local Media Intelligence<br/>ffprobe · silencedetect · Whisper"]
+    INGEST --> IR["Universal Timeline IR<br/>timeline.otio.json + motion_spec.json"]
+    IR --> GATE["Safe-Zone Validator<br/>16:9 YT & 9:16 IG Reels"]
+    GATE -->|"--backend open"| OPEN["FFmpeg NVENC / libx264<br/>+ Remotion Studio"]
+    GATE -->|"--backend adobe"| ADOBE["Premiere XML + UXP<br/>+ After Effects JSX / aerender"]
+    OPEN --> UI["Obsidian Web Studio<br/>0.0.0.0:8090"]
+    ADOBE --> UI
 ```
 
 ```{toctree}

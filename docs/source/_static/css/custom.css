@@ -9,10 +9,10 @@
    ========================================================================== */
 
 :root {
-  --brand-accent: #38bdf8;
-  --brand-accent-hover: #7dd3fc;
-  --brand-accent-soft: rgba(56, 189, 248, 0.12);
-  --brand-accent-border: rgba(56, 189, 248, 0.35);
+  --brand-accent: #a78bfa;
+  --brand-accent-hover: #c4b5fd;
+  --brand-accent-soft: rgba(167, 139, 250, 0.12);
+  --brand-accent-border: rgba(167, 139, 250, 0.38);
   --brand-emerald: #76b900;
   --brand-emerald-soft: rgba(118, 185, 0, 0.14);
 
