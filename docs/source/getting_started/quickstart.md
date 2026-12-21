@@ -2,7 +2,7 @@
 
 ## 1. Zero-Hardware / Zero-License End-to-End Pipeline (`--mode sim`)
 
-Run the complete local editing pipeline — sample A-roll generation, silence jump-cutting, OpenTimelineIO IR generation, `9:16` Instagram Reels safe-zone validation, Adobe Premiere XML + AE JSX staging, and real playable `16:9` + `9:16` MP4 rendering:
+Run the complete local editing pipeline (sample A-roll generation, silence jump-cutting, OpenTimelineIO IR generation, `9:16` Instagram Reels safe-zone validation, Adobe Premiere XML + AE JSX staging, and real playable `16:9` + `9:16` MP4 rendering):
 
 ::::{tab-set}
 :sync-group: platform

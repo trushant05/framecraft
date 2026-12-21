@@ -10,7 +10,7 @@
   <p class="hero-subtitle">
     Local-first agentic video editing &amp; motion-graphics ecosystem uniting a modular Design Skill Library,
     OpenTimelineIO IR, licensed Adobe Premiere Pro / After Effects connectors, Remotion React studio, and
-    NVENC/FFmpeg local rendering — 0 cloud credits, 0 footage uploaded.
+    NVENC/FFmpeg local rendering: 0 cloud credits, 0 footage uploaded.
   </p>
   <div class="hero-actions">
     <a class="btn-modern-primary" href="source/getting_started/quickstart.html">60s Quickstart &rarr;</a>
@@ -60,7 +60,7 @@ Self-contained zero-CDN Web Editor (`0.0.0.0:8090`) with 5-track timeline scrubb
 
 ## 60-Second Quickstart (`--mode sim`)
 
-Select your operating system once — every command block across the documentation updates automatically.
+Select your operating system once, and every command block across the documentation updates automatically.
 
 ::::{tab-set}
 :sync-group: platform

@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 — Initial Hackathon Release
+## v0.1.0: Initial Hackathon Release
 
 - Added modular 6-skill **Design & Motion-Graphics Skill Library** under `skills/` (`framecraft`, `editorial-director`, `kinetic-typography`, `motion-graphics`, `color-and-sound`, `adobe-bridge`).
 - Implemented **Local Media Intelligence** (`framecraft.ingest`) with `ffprobe`, FFmpeg `silencedetect`, beat extraction, optional `faster-whisper`, and synthetic sample footage generation (`generate-sample`).

@@ -14,7 +14,7 @@ Cloud SaaS AI editors (Descript, OpusClip, Runway, CapCut Pro) force creators to
 
 1. **Upload multi-gigabyte unreleased raw camera footage** to third-party servers,
 2. **Pay recurring per-minute cloud rendering credits** and locked SaaS subscriptions, and
-3. **Abandon pro NLE timelines** — locking edits inside proprietary browser silos instead of handing off editable sequences to licensed **Adobe Premiere Pro** and **After Effects**.
+3. **Abandon pro NLE timelines:** Locking edits inside proprietary browser silos instead of handing off editable sequences to licensed **Adobe Premiere Pro** and **After Effects**.
 
 ## How FrameCraft Solves It
 
@@ -35,7 +35,7 @@ Judges without an Adobe Creative Cloud license can run the full pipeline immedia
 
 | Metric | Cloud SaaS / Manual Baseline | FrameCraft (Measured) |
 | :--- | :--- | :--- |
-| **Target Workstation** | Cloud GPU farm + SaaS upload | **Dell Pro Max Mobile — RTX PRO 5000 (24 GB VRAM)** |
+| **Target Workstation** | Cloud GPU farm + SaaS upload | **Dell Pro Max Mobile, RTX PRO 5000 (24 GB VRAM)** |
 | **Local AI Harness** | Remote closed LLM API | **Perplexity Portable Computer (`PPLX 27B`)** |
 | **Cloud Credits / Raw Footage Uploads** | \$20–\$80/mo · 100% uploaded | **0 credits · 0 bytes uploaded** |
 | **Sample Ingest + Silence Trim (`8.0s` raw)** | Manual timeline razor cuts | **3 silences (`2.15 s`) auto-cut → `6.35 s` (`3` clips, `22` words)** |

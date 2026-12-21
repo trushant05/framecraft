@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Recommended (Zero-Config):** [Pixi](https://pixi.sh/) `0.63+` — automatically installs Python `3.10–3.12`, `ffmpeg`, `ffprobe`, and optional `remotion` (`nodejs`) / `docs` (`sphinx`) environments across Linux, macOS, and Windows.
+- **Recommended (Zero-Config):** [Pixi](https://pixi.sh/) `0.63+` automatically installs Python `3.10–3.12`, `ffmpeg`, `ffprobe`, and optional `remotion` (`nodejs`) / `docs` (`sphinx`) environments across Linux, macOS, and Windows.
 - **Alternative:** Python `3.10+` + system `ffmpeg` / `ffprobe` (`>= 6.1`), or **Docker** (`docker compose`).
 - **Optional Hardware Acceleration:** NVIDIA RTX GPU (e.g., **Dell Pro Max Mobile RTX PRO 5000 24 GB**) with NVENC drivers for hardware `h264_nvenc` encoding and local `faster-whisper` GPU inference.
 - **Optional Pro NLE Bridge:** Licensed **Adobe Premiere Pro** (`v25+` for UXP panel, any version for FCP7 XML import) and **Adobe After Effects** (`aerender` / ExtendScript).
