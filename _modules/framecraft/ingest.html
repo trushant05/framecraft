@@ -1,0 +1,1495 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>framecraft.ingest &#8212; FrameCraft Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c2a1108c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=de5a9c30"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/framecraft/ingest';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
+    <link rel="icon" href="../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-dark" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">FrameCraft</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Project Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/framecraft" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/framecraft/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    FrameCraft
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/changelog.html">Changelog</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/getting_started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/examples.html">Worked Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/components.html">UI Components</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API &amp; References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/references/index.html">References &amp; License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/trushant05/framecraft" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/trushant05/framecraft/issues/new?title=Issue%20on%20page%20%2F_modules/framecraft/ingest.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for framecraft.ingest</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Local Media Intelligence: FFprobe metadata, silence detection, beats, and local transcripts."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+
+<span class="n">_SILENCE_START_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"silence_start:\s*([0-9]+(?:\.[0-9]+)?)"</span><span class="p">)</span>
+<span class="n">_SILENCE_END_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">"silence_end:\s*([0-9]+(?:\.[0-9]+)?)\s*\|\s*silence_duration:\s*([0-9]+(?:\.[0-9]+)?)"</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="MediaProbe">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.MediaProbe">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MediaProbe</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Video and audio technical metadata extracted via ``ffprobe``."""</span>
+
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">duration_s</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">video_codec</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">audio_codec</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">sample_rate</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">audio_channels</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">file_size_bytes</span><span class="p">:</span> <span class="nb">int</span>
+
+<div class="viewcode-block" id="MediaProbe.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.MediaProbe.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize probe fields to a plain dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SilenceInterval">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.SilenceInterval">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SilenceInterval</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Detected dead-air span produced by FFmpeg ``silencedetect``."""</span>
+
+    <span class="n">start</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="SilenceInterval.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.SilenceInterval.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize silence span to a plain dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="EnergyBeat">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.EnergyBeat">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnergyBeat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Editorial beat marker aligned to speech onsets and story-arc phases."""</span>
+
+    <span class="n">time_s</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">energy_score</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="EnergyBeat.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.EnergyBeat.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize beat marker to a plain dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="WordToken">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.WordToken">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WordToken</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Single word with millisecond-accurate start/end timestamps."""</span>
+
+    <span class="n">word</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.98</span>
+
+<div class="viewcode-block" id="WordToken.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.WordToken.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize token to a plain dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="find_binary">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.find_binary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_binary</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Locate an executable on ``PATH`` or common macOS/Linux/Pixi install prefixes."""</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">found</span>
+    <span class="k">for</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"/opt/homebrew/bin"</span><span class="p">,</span> <span class="s2">"/usr/local/bin"</span><span class="p">,</span> <span class="s2">"/usr/bin"</span><span class="p">):</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="o">/</span> <span class="n">name</span>
+        <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="probe_ffmpeg_filters">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.probe_ffmpeg_filters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">probe_ffmpeg_filters</span><span class="p">(</span><span class="n">ffmpeg_bin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the set of filter names supported by the local ``ffmpeg`` binary."""</span>
+    <span class="n">exe</span> <span class="o">=</span> <span class="n">ffmpeg_bin</span> <span class="ow">or</span> <span class="n">find_binary</span><span class="p">(</span><span class="s2">"ffmpeg"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">exe</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">proc</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">exe</span><span class="p">,</span> <span class="s2">"-hide_banner"</span><span class="p">,</span> <span class="s2">"-filters"</span><span class="p">],</span>
+        <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">filters</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">4</span> <span class="ow">and</span> <span class="s2">"-&gt;"</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+            <span class="n">filters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">filters</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_fps</span><span class="p">(</span><span class="n">rate_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert FFprobe rational frame rate strings like ``30000/1001`` to float."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rate_str</span> <span class="ow">or</span> <span class="n">rate_str</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"0/0"</span><span class="p">,</span> <span class="s2">"N/A"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">30.0</span>
+    <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">rate_str</span><span class="p">:</span>
+        <span class="n">num</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">den</span> <span class="o">=</span> <span class="n">rate_str</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">den_f</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">den</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="o">/</span> <span class="n">den_f</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">den_f</span> <span class="k">else</span> <span class="mf">30.0</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">30.0</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rate_str</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">30.0</span>
+
+
+<div class="viewcode-block" id="probe_media">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.probe_media">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">probe_media</span><span class="p">(</span><span class="n">media_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MediaProbe</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run ``ffprobe`` on a media file and extract normalized stream metadata."""</span>
+    <span class="n">ffprobe_bin</span> <span class="o">=</span> <span class="n">find_binary</span><span class="p">(</span><span class="s2">"ffprobe"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ffprobe_bin</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"ffprobe not found on PATH; install ffmpeg or run via pixi."</span><span class="p">)</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">media_path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">resolved</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Media file not found: </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">proc</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">ffprobe_bin</span><span class="p">,</span>
+            <span class="s2">"-v"</span><span class="p">,</span>
+            <span class="s2">"quiet"</span><span class="p">,</span>
+            <span class="s2">"-print_format"</span><span class="p">,</span>
+            <span class="s2">"json"</span><span class="p">,</span>
+            <span class="s2">"-show_format"</span><span class="p">,</span>
+            <span class="s2">"-show_streams"</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">resolved</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+    <span class="n">streams</span> <span class="o">=</span> <span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"streams"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"format"</span><span class="p">,</span> <span class="p">{})</span>
+
+    <span class="n">vstream</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">streams</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"codec_type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"video"</span><span class="p">),</span> <span class="p">{})</span>
+    <span class="n">astream</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">streams</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"codec_type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"audio"</span><span class="p">),</span> <span class="p">{})</span>
+
+    <span class="n">duration_s</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fmt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vstream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">astream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">MediaProbe</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">resolved</span><span class="p">),</span>
+        <span class="n">duration_s</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">duration_s</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="n">width</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">vstream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="n">height</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">vstream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="n">fps</span><span class="o">=</span><span class="n">_parse_fps</span><span class="p">(</span><span class="n">vstream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"avg_frame_rate"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vstream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"r_frame_rate"</span><span class="p">)),</span>
+        <span class="n">video_codec</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">vstream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"codec_name"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"none"</span><span class="p">),</span>
+        <span class="n">audio_codec</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">astream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"codec_name"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"none"</span><span class="p">),</span>
+        <span class="n">sample_rate</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">astream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sample_rate"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">48000</span><span class="p">),</span>
+        <span class="n">audio_channels</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">astream</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"channels"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="n">file_size_bytes</span><span class="o">=</span><span class="n">resolved</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="detect_silences">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.detect_silences">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_silences</span><span class="p">(</span>
+    <span class="n">media_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">noise_db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">30.0</span><span class="p">,</span>
+    <span class="n">min_duration_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.45</span><span class="p">,</span>
+    <span class="n">total_duration_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">SilenceInterval</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Detect quiet intervals using FFmpeg's ``silencedetect`` audio filter."""</span>
+    <span class="n">ffmpeg_bin</span> <span class="o">=</span> <span class="n">find_binary</span><span class="p">(</span><span class="s2">"ffmpeg"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ffmpeg_bin</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"ffmpeg not found on PATH; install ffmpeg or run via pixi."</span><span class="p">)</span>
+
+    <span class="n">proc</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">ffmpeg_bin</span><span class="p">,</span>
+            <span class="s2">"-hide_banner"</span><span class="p">,</span>
+            <span class="s2">"-i"</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">media_path</span><span class="p">),</span>
+            <span class="s2">"-af"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"silencedetect=noise=</span><span class="si">{</span><span class="n">noise_db</span><span class="si">}</span><span class="s2">dB:d=</span><span class="si">{</span><span class="n">min_duration_s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"-f"</span><span class="p">,</span>
+            <span class="s2">"null"</span><span class="p">,</span>
+            <span class="s2">"-"</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">silences</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SilenceInterval</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">pending_start</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="n">m_start</span> <span class="o">=</span> <span class="n">_SILENCE_START_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">m_start</span><span class="p">:</span>
+            <span class="n">pending_start</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">m_start</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+            <span class="k">continue</span>
+        <span class="n">m_end</span> <span class="o">=</span> <span class="n">_SILENCE_END_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">m_end</span><span class="p">:</span>
+            <span class="n">end_s</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">m_end</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">dur_s</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">m_end</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+            <span class="n">start_s</span> <span class="o">=</span> <span class="n">pending_start</span> <span class="k">if</span> <span class="n">pending_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">end_s</span> <span class="o">-</span> <span class="n">dur_s</span><span class="p">)</span>
+            <span class="n">silences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">SilenceInterval</span><span class="p">(</span>
+                    <span class="n">start</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">start_s</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                    <span class="n">end</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">end_s</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                    <span class="n">duration</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">end_s</span> <span class="o">-</span> <span class="n">start_s</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">pending_start</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">pending_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">total_duration_s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">total_duration_s</span> <span class="o">&gt;</span> <span class="n">pending_start</span><span class="p">:</span>
+        <span class="n">dur</span> <span class="o">=</span> <span class="n">total_duration_s</span> <span class="o">-</span> <span class="n">pending_start</span>
+        <span class="k">if</span> <span class="n">dur</span> <span class="o">&gt;=</span> <span class="n">min_duration_s</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">:</span>
+            <span class="n">silences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">SilenceInterval</span><span class="p">(</span>
+                    <span class="n">start</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">pending_start</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                    <span class="n">end</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">total_duration_s</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                    <span class="n">duration</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">silences</span></div>
+
+
+
+<div class="viewcode-block" id="detect_energy_beats">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.detect_energy_beats">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_energy_beats</span><span class="p">(</span>
+    <span class="n">duration_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">silences</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SilenceInterval</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">EnergyBeat</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Derive narrative story-arc beat markers from speech resumption boundaries."""</span>
+    <span class="n">onsets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">silences</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">end</span> <span class="o">&lt;</span> <span class="n">duration_s</span> <span class="o">-</span> <span class="mf">0.25</span><span class="p">:</span>
+            <span class="n">onsets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+
+    <span class="n">roles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"hook"</span><span class="p">,</span> <span class="s2">"problem"</span><span class="p">,</span> <span class="s2">"proof"</span><span class="p">,</span> <span class="s2">"payoff"</span><span class="p">]</span>
+    <span class="n">beats</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">EnergyBeat</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">t_s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">onsets</span><span class="p">):</span>
+        <span class="n">role</span> <span class="o">=</span> <span class="n">roles</span><span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">idx</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">onsets</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">idx</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="s2">"payoff"</span>
+        <span class="n">beats</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">EnergyBeat</span><span class="p">(</span>
+                <span class="n">time_s</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">t_s</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                <span class="n">role</span><span class="o">=</span><span class="n">role</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> Beat </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">energy_score</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mf">0.95</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">idx</span> <span class="o">*</span> <span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">beats</span></div>
+
+
+
+<div class="viewcode-block" id="transcribe_words">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.transcribe_words">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transcribe_words</span><span class="p">(</span>
+    <span class="n">media_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">transcript_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">duration_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">silences</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SilenceInterval</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">WordToken</span><span class="p">],</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Load word-level timestamps from sidecar JSON, local ``faster-whisper``, or speech fallback.</span>
+
+<span class="sd">    Runs 100% locally with zero network API calls.</span>
+<span class="sd">    """</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">media_path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">transcript_path</span><span class="p">:</span>
+        <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">transcript_path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+    <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">resolved</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".transcript.json"</span><span class="p">))</span>
+    <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">resolved</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">resolved</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">.transcript.json"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">cand</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">cand</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">raw</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">cand</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"words"</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw</span>
+            <span class="n">words</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">WordToken</span><span class="p">(</span>
+                    <span class="n">word</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="s2">"word"</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+                    <span class="n">start</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span>
+                    <span class="n">end</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span>
+                    <span class="n">confidence</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"confidence"</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">items</span>
+                <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"word"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="p">]</span>
+            <span class="k">return</span> <span class="n">words</span><span class="p">,</span> <span class="s2">"sidecar-json"</span>
+
+    <span class="c1"># Optional local faster-whisper integration (runs fully offline on RTX PRO 5000 / CPU)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">faster_whisper</span><span class="w"> </span><span class="kn">import</span> <span class="n">WhisperModel</span>  <span class="c1"># type: ignore[import-not-found]</span>
+
+        <span class="n">model_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FRAMECRAFT_WHISPER_MODEL"</span><span class="p">,</span> <span class="s2">"base"</span><span class="p">)</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FRAMECRAFT_WHISPER_DEVICE"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">)</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">WhisperModel</span><span class="p">(</span><span class="n">model_size</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">segments</span><span class="p">,</span> <span class="n">_info</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">resolved</span><span class="p">),</span> <span class="n">word_timestamps</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">words_fw</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">WordToken</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">seg</span><span class="p">,</span> <span class="s2">"words"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+                <span class="n">token</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="s2">"word"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">token</span><span class="p">:</span>
+                    <span class="n">words_fw</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="n">WordToken</span><span class="p">(</span>
+                            <span class="n">word</span><span class="o">=</span><span class="n">token</span><span class="p">,</span>
+                            <span class="n">start</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">start</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span>
+                            <span class="n">end</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">end</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span>
+                            <span class="n">confidence</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="s2">"probability"</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+        <span class="k">if</span> <span class="n">words_fw</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">words_fw</span><span class="p">,</span> <span class="s2">"faster-whisper"</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Deterministic speech-cadence fallback when no transcript or Whisper model is present</span>
+    <span class="n">active_spans</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">cursor</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">silences</span> <span class="ow">or</span> <span class="p">[]:</span>
+        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">start</span> <span class="o">&gt;</span> <span class="n">cursor</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">:</span>
+            <span class="n">active_spans</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cursor</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">start</span><span class="p">))</span>
+        <span class="n">cursor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">duration_s</span> <span class="o">&gt;</span> <span class="n">cursor</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">:</span>
+        <span class="n">active_spans</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cursor</span><span class="p">,</span> <span class="n">duration_s</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">active_spans</span><span class="p">:</span>
+        <span class="n">active_spans</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.1</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">duration_s</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">))]</span>
+
+    <span class="n">default_phrase</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"FrameCraft"</span><span class="p">,</span>
+        <span class="s2">"local"</span><span class="p">,</span>
+        <span class="s2">"AI"</span><span class="p">,</span>
+        <span class="s2">"video"</span><span class="p">,</span>
+        <span class="s2">"studio"</span><span class="p">,</span>
+        <span class="s2">"editing"</span><span class="p">,</span>
+        <span class="s2">"fast"</span><span class="p">,</span>
+        <span class="s2">"on"</span><span class="p">,</span>
+        <span class="s2">"RTX"</span><span class="p">,</span>
+        <span class="s2">"Pro."</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">WordToken</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">word_idx</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">span_start</span><span class="p">,</span> <span class="n">span_end</span> <span class="ow">in</span> <span class="n">active_spans</span><span class="p">:</span>
+        <span class="n">span_dur</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">span_end</span> <span class="o">-</span> <span class="n">span_start</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">span_dur</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">)))</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="n">span_dur</span> <span class="o">/</span> <span class="n">count</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+            <span class="n">w_start</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">span_start</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">w_end</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">span_start</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.88</span><span class="p">)</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">WordToken</span><span class="p">(</span>
+                    <span class="n">word</span><span class="o">=</span><span class="n">default_phrase</span><span class="p">[</span><span class="n">word_idx</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">default_phrase</span><span class="p">)],</span>
+                    <span class="n">start</span><span class="o">=</span><span class="n">w_start</span><span class="p">,</span>
+                    <span class="n">end</span><span class="o">=</span><span class="n">w_end</span><span class="p">,</span>
+                    <span class="n">confidence</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">word_idx</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">tokens</span><span class="p">,</span> <span class="s2">"energy-fallback"</span></div>
+
+
+
+<div class="viewcode-block" id="generate_sample_footage">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.generate_sample_footage">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_sample_footage</span><span class="p">(</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">duration_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">fps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Synthesize a real 1920x1080 sample A-roll MP4, music bed, and word transcript via FFmpeg.</span>
+
+<span class="sd">    Includes intentional silence pauses so ``silencedetect`` and automatic jump-cutting</span>
+<span class="sd">    are genuinely exercised end-to-end without requiring external footage.</span>
+<span class="sd">    """</span>
+    <span class="n">ffmpeg_bin</span> <span class="o">=</span> <span class="n">find_binary</span><span class="p">(</span><span class="s2">"ffmpeg"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ffmpeg_bin</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"ffmpeg not found on PATH; install ffmpeg or run via pixi."</span><span class="p">)</span>
+
+    <span class="n">out_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">out_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">video_path</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"sample_aroll.mp4"</span>
+    <span class="n">music_path</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"sample_music.wav"</span>
+    <span class="n">transcript_path</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"sample_aroll.transcript.json"</span>
+
+    <span class="n">filters</span> <span class="o">=</span> <span class="n">probe_ffmpeg_filters</span><span class="p">(</span><span class="n">ffmpeg_bin</span><span class="p">)</span>
+    <span class="n">dur_s</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">duration_s</span><span class="p">))</span>
+
+    <span class="c1"># Build a crisp Obsidian dark studio visual card with subtle violet animated accent sweep</span>
+    <span class="n">vf_parts</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"drawbox=x=0:y=0:w=iw:h=ih:color=#07070B@1.0:t=fill"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=120:y=120:w=1680:h=840:color=#11111A@1.0:t=fill"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=120:y=120:w=1680:h=8:color=#A78BFA@1.0:t=fill"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=120:y=952:w=1680:h=4:color=#272736@1.0:t=fill"</span><span class="p">,</span>
+        <span class="c1"># Animated studio waveform / level accent bars synced to the 3 speech windows</span>
+        <span class="s2">"drawbox=x=200:y=380:w=420:h=160:color=#181826@1.0:t=fill:enable='between(t,0.05,1.75)'"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=200:y=380:w=10:h=160:color=#A78BFA@1.0:t=fill:enable='between(t,0.05,1.75)'"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=750:y=380:w=420:h=160:color=#181826@1.0:t=fill:enable='between(t,2.55,4.65)'"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=750:y=380:w=10:h=160:color=#38BDF8@1.0:t=fill:enable='between(t,2.55,4.65)'"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=1300:y=380:w=420:h=160:color=#181826@1.0:t=fill:enable='between(t,5.45,7.45)'"</span><span class="p">,</span>
+        <span class="s2">"drawbox=x=1300:y=380:w=10:h=160:color=#76B900@1.0:t=fill:enable='between(t,5.45,7.45)'"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"drawtext"</span> <span class="ow">in</span> <span class="n">filters</span><span class="p">:</span>
+        <span class="n">vf_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"drawtext=text='FRAMECRAFT STUDIO // RAW A-ROLL CAMERA':x=180:y=175:"</span>
+            <span class="s2">"fontsize=38:fontcolor=#F4F4F6"</span>
+        <span class="p">)</span>
+        <span class="n">vf_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"drawtext=text='DELL PRO MAX MOBILE  |  RTX PRO 5000 24GB  |  PPLX 27B LOCAL':"</span>
+            <span class="s2">"x=180:y=232:fontsize=24:fontcolor=#A78BFA"</span>
+        <span class="p">)</span>
+        <span class="n">vf_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"drawtext=text='ACT 1  HOOK':x=235:y=442:fontsize=34:fontcolor=#F4F4F6:"</span>
+            <span class="s2">"enable='between(t,0.05,1.75)'"</span>
+        <span class="p">)</span>
+        <span class="n">vf_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"drawtext=text='ACT 2  PROOF':x=785:y=442:fontsize=34:fontcolor=#F4F4F6:"</span>
+            <span class="s2">"enable='between(t,2.55,4.65)'"</span>
+        <span class="p">)</span>
+        <span class="n">vf_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"drawtext=text='ACT 3  PAYOFF':x=1335:y=442:fontsize=34:fontcolor=#F4F4F6:"</span>
+            <span class="s2">"enable='between(t,5.45,7.45)'"</span>
+        <span class="p">)</span>
+    <span class="n">vf_chain</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">vf_parts</span><span class="p">)</span>
+
+    <span class="c1"># Synthesize 3 speech-cadence harmonic bursts with real dead-air silences between them:</span>
+    <span class="c1"># Active windows: [0.05..1.75], [2.55..4.65], [5.45..7.45]</span>
+    <span class="c1"># Silence gaps:   [1.75..2.55] (0.80s), [4.65..5.45] (0.80s), [7.45..8.00] (0.55s)</span>
+    <span class="n">audio_expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"(between(t,0.05,1.75)+between(t,2.55,4.65)+between(t,5.45,7.45))*"</span>
+        <span class="s2">"(0.28*sin(2*PI*220*t)+0.16*sin(2*PI*440*t)+0.08*sin(2*PI*660*t))*"</span>
+        <span class="s2">"(0.65+0.35*sin(2*PI*4.5*t))"</span>
+    <span class="p">)</span>
+
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">ffmpeg_bin</span><span class="p">,</span>
+            <span class="s2">"-y"</span><span class="p">,</span>
+            <span class="s2">"-hide_banner"</span><span class="p">,</span>
+            <span class="s2">"-loglevel"</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
+            <span class="s2">"-f"</span><span class="p">,</span>
+            <span class="s2">"lavfi"</span><span class="p">,</span>
+            <span class="s2">"-i"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"color=c=#07070B:s=1920x1080:r=</span><span class="si">{</span><span class="n">fps</span><span class="si">}</span><span class="s2">:d=</span><span class="si">{</span><span class="n">dur_s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"-f"</span><span class="p">,</span>
+            <span class="s2">"lavfi"</span><span class="p">,</span>
+            <span class="s2">"-i"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"aevalsrc=exprs='</span><span class="si">{</span><span class="n">audio_expr</span><span class="si">}</span><span class="s2">':s=48000:d=</span><span class="si">{</span><span class="n">dur_s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"-vf"</span><span class="p">,</span>
+            <span class="n">vf_chain</span><span class="p">,</span>
+            <span class="s2">"-c:v"</span><span class="p">,</span>
+            <span class="s2">"libx264"</span><span class="p">,</span>
+            <span class="s2">"-preset"</span><span class="p">,</span>
+            <span class="s2">"ultrafast"</span><span class="p">,</span>
+            <span class="s2">"-crf"</span><span class="p">,</span>
+            <span class="s2">"22"</span><span class="p">,</span>
+            <span class="s2">"-pix_fmt"</span><span class="p">,</span>
+            <span class="s2">"yuv420p"</span><span class="p">,</span>
+            <span class="s2">"-c:a"</span><span class="p">,</span>
+            <span class="s2">"aac"</span><span class="p">,</span>
+            <span class="s2">"-b:a"</span><span class="p">,</span>
+            <span class="s2">"160k"</span><span class="p">,</span>
+            <span class="s2">"-ac"</span><span class="p">,</span>
+            <span class="s2">"2"</span><span class="p">,</span>
+            <span class="s2">"-shortest"</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">video_path</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Synthesize a gentle continuous ambient background music bed for sidechain ducking</span>
+    <span class="n">music_expr</span> <span class="o">=</span> <span class="s2">"0.14*sin(2*PI*130.81*t)+0.10*sin(2*PI*196.0*t)+0.07*sin(2*PI*261.63*t)"</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">ffmpeg_bin</span><span class="p">,</span>
+            <span class="s2">"-y"</span><span class="p">,</span>
+            <span class="s2">"-hide_banner"</span><span class="p">,</span>
+            <span class="s2">"-loglevel"</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
+            <span class="s2">"-f"</span><span class="p">,</span>
+            <span class="s2">"lavfi"</span><span class="p">,</span>
+            <span class="s2">"-i"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"aevalsrc=exprs='</span><span class="si">{</span><span class="n">music_expr</span><span class="si">}</span><span class="s2">':s=48000:d=</span><span class="si">{</span><span class="n">dur_s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"-ac"</span><span class="p">,</span>
+            <span class="s2">"2"</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">music_path</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Emit synced millisecond word-level transcript matching the 3 speech bursts</span>
+    <span class="n">sample_words</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="c1"># Act 1: Hook [0.10 .. 1.68]</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"Meet"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">0.32</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"FrameCraft"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">0.34</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">0.72</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"editing"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">1.05</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.98</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"locally"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">1.08</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">1.38</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"on"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">1.40</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">1.50</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"RTX."</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">1.52</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">1.70</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="c1"># Act 2: Proof [2.62 .. 4.58]</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"Zero"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">2.62</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">2.88</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"cloud"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">2.90</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">3.16</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"credits,"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">3.18</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">3.48</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.98</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">3.52</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">3.74</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"jump"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">3.76</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">3.98</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"cuts,"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">4.00</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">4.22</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.98</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"Reels"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">4.25</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">4.44</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"safe."</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">4.46</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">4.60</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="c1"># Act 3: Payoff [5.52 .. 7.38]</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"Export"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">5.52</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">5.82</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"to"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">5.84</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">5.96</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"Premiere"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">5.98</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">6.32</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"Pro"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">6.34</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">6.52</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"or"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">6.54</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">6.66</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"render"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">6.68</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">6.96</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"NVENC"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">6.98</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">7.22</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"word"</span><span class="p">:</span> <span class="s2">"MP4."</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mf">7.24</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mf">7.40</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">},</span>
+    <span class="p">]</span>
+    <span class="n">transcript_payload</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"schema_version"</span><span class="p">:</span> <span class="s2">"framecraft.transcript.v1"</span><span class="p">,</span>
+        <span class="s2">"language"</span><span class="p">:</span> <span class="s2">"en"</span><span class="p">,</span>
+        <span class="s2">"source_media"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">video_path</span><span class="p">),</span>
+        <span class="s2">"words"</span><span class="p">:</span> <span class="n">sample_words</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">transcript_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">transcript_payload</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+    <span class="n">probe</span> <span class="o">=</span> <span class="n">probe_media</span><span class="p">(</span><span class="n">video_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"media_path"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">video_path</span><span class="p">),</span>
+        <span class="s2">"music_path"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">music_path</span><span class="p">),</span>
+        <span class="s2">"transcript_path"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">transcript_path</span><span class="p">),</span>
+        <span class="s2">"duration_s"</span><span class="p">:</span> <span class="n">probe</span><span class="o">.</span><span class="n">duration_s</span><span class="p">,</span>
+        <span class="s2">"resolution"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">probe</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">probe</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"fps"</span><span class="p">:</span> <span class="n">probe</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span>
+        <span class="s2">"word_count"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample_words</span><span class="p">),</span>
+        <span class="s2">"file_size_bytes"</span><span class="p">:</span> <span class="n">probe</span><span class="o">.</span><span class="n">file_size_bytes</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="ingest_media">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.ingest.ingest_media">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ingest_media</span><span class="p">(</span>
+    <span class="n">media_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">noise_db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">30.0</span><span class="p">,</span>
+    <span class="n">min_silence_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.45</span><span class="p">,</span>
+    <span class="n">transcript_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">music_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Run local media intelligence and persist ``ingest_manifest.json``."""</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">media_path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">probe</span> <span class="o">=</span> <span class="n">probe_media</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+    <span class="n">silences</span> <span class="o">=</span> <span class="n">detect_silences</span><span class="p">(</span>
+        <span class="n">resolved</span><span class="p">,</span>
+        <span class="n">noise_db</span><span class="o">=</span><span class="n">noise_db</span><span class="p">,</span>
+        <span class="n">min_duration_s</span><span class="o">=</span><span class="n">min_silence_s</span><span class="p">,</span>
+        <span class="n">total_duration_s</span><span class="o">=</span><span class="n">probe</span><span class="o">.</span><span class="n">duration_s</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">beats</span> <span class="o">=</span> <span class="n">detect_energy_beats</span><span class="p">(</span><span class="n">probe</span><span class="o">.</span><span class="n">duration_s</span><span class="p">,</span> <span class="n">silences</span><span class="p">)</span>
+    <span class="n">words</span><span class="p">,</span> <span class="n">transcript_engine</span> <span class="o">=</span> <span class="n">transcribe_words</span><span class="p">(</span>
+        <span class="n">resolved</span><span class="p">,</span>
+        <span class="n">transcript_path</span><span class="o">=</span><span class="n">transcript_path</span><span class="p">,</span>
+        <span class="n">duration_s</span><span class="o">=</span><span class="n">probe</span><span class="o">.</span><span class="n">duration_s</span><span class="p">,</span>
+        <span class="n">silences</span><span class="o">=</span><span class="n">silences</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">resolved_music</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">music_path</span> <span class="ow">and</span> <span class="n">Path</span><span class="p">(</span><span class="n">music_path</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">resolved_music</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">music_path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sibling_music</span> <span class="o">=</span> <span class="n">resolved</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"sample_music.wav"</span>
+        <span class="k">if</span> <span class="n">sibling_music</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">resolved_music</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sibling_music</span><span class="p">)</span>
+
+    <span class="n">manifest</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"schema_version"</span><span class="p">:</span> <span class="s2">"framecraft.ingest.v1"</span><span class="p">,</span>
+        <span class="s2">"media"</span><span class="p">:</span> <span class="n">probe</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+        <span class="s2">"music_path"</span><span class="p">:</span> <span class="n">resolved_music</span><span class="p">,</span>
+        <span class="s2">"silence_config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"noise_db"</span><span class="p">:</span> <span class="n">noise_db</span><span class="p">,</span> <span class="s2">"min_duration_s"</span><span class="p">:</span> <span class="n">min_silence_s</span><span class="p">},</span>
+        <span class="s2">"silences"</span><span class="p">:</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">silences</span><span class="p">],</span>
+        <span class="s2">"total_silence_s"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">duration</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">silences</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s2">"beats"</span><span class="p">:</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">beats</span><span class="p">],</span>
+        <span class="s2">"transcript_engine"</span><span class="p">:</span> <span class="n">transcript_engine</span><span class="p">,</span>
+        <span class="s2">"words"</span><span class="p">:</span> <span class="p">[</span><span class="n">w</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">],</span>
+    <span class="p">}</span>
+
+    <span class="n">out_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="k">if</span> <span class="n">output_dir</span> <span class="k">else</span> <span class="n">resolved</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">out_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"ingest_manifest.json"</span>
+    <span class="n">manifest_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">manifest</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">manifest</span><span class="p">[</span><span class="s2">"manifest_path"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">manifest</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Trushant Adeshara
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Trushant Adeshara.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 22, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; Project Name Documentation</title>
+    <title>Index &#8212; FrameCraft Documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=c2a1108c" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -380,7 +380,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
                 }
             );
@@ -406,7 +406,7 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
     }
 );
@@ -416,13 +416,14 @@ window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="_static/logo.svg"/>
     <link rel="index" title="Index" href="#" />
     <link rel="search" title="Search" href="search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -551,7 +552,7 @@ window.runMermaid = runMermaid;</script>
     <img src="_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">FrameCraft</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -565,7 +566,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/framecraft" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -576,7 +577,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/framecraft/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -592,7 +593,7 @@ window.runMermaid = runMermaid;</script>
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="index.html">
-                    Project Name
+                    FrameCraft
                 </a>
             </li>
         </ul>
@@ -600,6 +601,7 @@ window.runMermaid = runMermaid;</script>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="source/overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/overview/changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -614,7 +616,7 @@ window.runMermaid = runMermaid;</script>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="source/usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="source/usage/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="source/usage/examples.html">Worked Examples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="source/usage/components.html">UI Components</a></li>
 </ul>
 </details></li>
@@ -682,7 +684,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -699,7 +701,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2Fgenindex.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft/issues/new?title=Issue%20on%20page%20%2Fgenindex.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -781,21 +783,54 @@ window.runMermaid = runMermaid;</script>
 
 <div class="genindex-jumpbox">
  <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
  | <a href="#B"><strong>B</strong></a>
  | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
  | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
  | <a href="#P"><strong>P</strong></a>
  | <a href="#R"><strong>R</strong></a>
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
  
 </div>
 <h2 id="_">_</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.__init__">__init__() (project_pkg.core.RunResult method)</a>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.__init__">__init__() (framecraft.core.RunResult method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat.__init__">(framecraft.ingest.EnergyBeat method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.__init__">(framecraft.ingest.MediaProbe method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.ingest.SilenceInterval.__init__">(framecraft.ingest.SilenceInterval method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.ingest.WordToken.__init__">(framecraft.ingest.WordToken method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.skills.SkillSummary.__init__">(framecraft.skills.SkillSummary method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.audio_channels">audio_channels (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.audio_codec">audio_codec (framecraft.ingest.MediaProbe attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -803,7 +838,15 @@ window.runMermaid = runMermaid;</script>
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.cli.build_parser">build_parser() (in module project_pkg.cli)</a>
+      <li><a href="source/api/index.html#framecraft.exporters.ae_jsx.build_aerender_command">build_aerender_command() (in module framecraft.exporters.ae_jsx)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.motion_spec.build_motion_spec">build_motion_spec() (in module framecraft.motion_spec)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.timeline.build_otio_timeline">build_otio_timeline() (in module framecraft.timeline)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.cli.build_parser">build_parser() (in module framecraft.cli)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -811,7 +854,41 @@ window.runMermaid = runMermaid;</script>
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.command">command (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.command">command (framecraft.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.timeline.compute_speech_segments">compute_speech_segments() (in module framecraft.timeline)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.WordToken.confidence">confidence (framecraft.ingest.WordToken attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.webapp.create_studio_server">create_studio_server() (in module framecraft.webapp)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.skills.default_skills_dir">default_skills_dir() (in module framecraft.skills)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary.description">description (framecraft.skills.SkillSummary attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.detect_energy_beats">detect_energy_beats() (in module framecraft.ingest)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.drivers.open_render.detect_nvidia_gpu">detect_nvidia_gpu() (in module framecraft.drivers.open_render)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.detect_silences">detect_silences() (in module framecraft.ingest)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.skills.discover_skills">discover_skills() (in module framecraft.skills)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.webapp.dispatch_request">dispatch_request() (in module framecraft.webapp)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.SilenceInterval.duration">duration (framecraft.ingest.SilenceInterval attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.duration_s">duration_s (framecraft.ingest.MediaProbe attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -819,23 +896,192 @@ window.runMermaid = runMermaid;</script>
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.drivers.hardware.execute">execute() (in module project_pkg.drivers.hardware)</a>
+      <li><a href="source/api/index.html#framecraft.ingest.SilenceInterval.end">end (framecraft.ingest.SilenceInterval attribute)</a>
 
       <ul>
-        <li><a href="source/api/index.html#project_pkg.drivers.sim.execute">(in module project_pkg.drivers.sim)</a>
+        <li><a href="source/api/index.html#framecraft.ingest.WordToken.end">(framecraft.ingest.WordToken attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat.energy_score">energy_score (framecraft.ingest.EnergyBeat attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat">EnergyBeat (class in framecraft.ingest)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.drivers.hardware.execute">execute() (in module framecraft.drivers.hardware)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#framecraft.drivers.sim.execute">(in module framecraft.drivers.sim)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#framecraft.core.execute_workflow">execute_workflow() (in module framecraft.core)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.drivers.adobe_bridge.export_adobe_bundle">export_adobe_bundle() (in module framecraft.drivers.adobe_bridge)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.export_adobe_result">export_adobe_result() (in module framecraft.core)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.exporters.ae_jsx.export_after_effects_jsx">export_after_effects_jsx() (in module framecraft.exporters.ae_jsx)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.timeline.export_ass">export_ass() (in module framecraft.timeline)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.exporters.premiere_xml.export_premiere_xml">export_premiere_xml() (in module framecraft.exporters.premiere_xml)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.timeline.export_srt">export_srt() (in module framecraft.timeline)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.timeline.export_youtube_chapters">export_youtube_chapters() (in module framecraft.timeline)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.file_size_bytes">file_size_bytes (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.find_binary">find_binary() (in module framecraft.ingest)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.fps">fps (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+      <li>
+    framecraft.cli
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.core
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.core">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.drivers.adobe_bridge
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.drivers.adobe_bridge">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.drivers.hardware
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.drivers.hardware">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.drivers.open_render
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.drivers.open_render">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.drivers.sim
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.drivers.sim">module</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.execute_workflow">execute_workflow() (in module project_pkg.core)</a>
+      <li>
+    framecraft.exporters.ae_jsx
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.exporters.ae_jsx">module</a>
 </li>
+      </ul></li>
+      <li>
+    framecraft.exporters.premiere_xml
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.exporters.premiere_xml">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.ingest
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.ingest">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.motion_spec
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.motion_spec">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.skills
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.skills">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.timeline
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.timeline">module</a>
+</li>
+      </ul></li>
+      <li>
+    framecraft.webapp
+
+      <ul>
+        <li><a href="source/api/index.html#module-framecraft.webapp">module</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.get_status">get_status() (in module project_pkg.core)</a>
+      <li><a href="source/api/index.html#framecraft.ingest.generate_sample_footage">generate_sample_footage() (in module framecraft.ingest)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.generate_sample_result">generate_sample_result() (in module framecraft.core)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.skills.get_skill">get_skill() (in module framecraft.skills)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.get_status">get_status() (in module framecraft.core)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.height">height (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.ingest_media">ingest_media() (in module framecraft.ingest)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.core.ingest_result">ingest_result() (in module framecraft.core)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat.label">label (framecraft.ingest.EnergyBeat attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.core.list_skills_result">list_skills_result() (in module framecraft.core)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -843,76 +1089,106 @@ window.runMermaid = runMermaid;</script>
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.cli.main">main() (in module project_pkg.cli)</a>
+      <li><a href="source/api/index.html#framecraft.cli.main">main() (in module framecraft.cli)</a>
 </li>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.metrics">metrics (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe">MediaProbe (class in framecraft.ingest)</a>
 </li>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.mode">mode (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.metrics">metrics (framecraft.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.mode">mode (framecraft.core.RunResult attribute)</a>
 </li>
       <li>
     module
 
       <ul>
-        <li><a href="source/api/index.html#module-project_pkg.cli">project_pkg.cli</a>
+        <li><a href="source/api/index.html#module-framecraft.cli">framecraft.cli</a>
 </li>
-        <li><a href="source/api/index.html#module-project_pkg.core">project_pkg.core</a>
+        <li><a href="source/api/index.html#module-framecraft.core">framecraft.core</a>
 </li>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.hardware">project_pkg.drivers.hardware</a>
+        <li><a href="source/api/index.html#module-framecraft.drivers.adobe_bridge">framecraft.drivers.adobe_bridge</a>
 </li>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.sim">project_pkg.drivers.sim</a>
+        <li><a href="source/api/index.html#module-framecraft.drivers.hardware">framecraft.drivers.hardware</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.drivers.open_render">framecraft.drivers.open_render</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.drivers.sim">framecraft.drivers.sim</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.exporters.ae_jsx">framecraft.exporters.ae_jsx</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.exporters.premiere_xml">framecraft.exporters.premiere_xml</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.ingest">framecraft.ingest</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.motion_spec">framecraft.motion_spec</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.skills">framecraft.skills</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.timeline">framecraft.timeline</a>
+</li>
+        <li><a href="source/api/index.html#module-framecraft.webapp">framecraft.webapp</a>
 </li>
       </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary.name">name (framecraft.skills.SkillSummary attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.drivers.hardware.probe">probe() (in module project_pkg.drivers.hardware)</a>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.path">path (framecraft.ingest.MediaProbe attribute)</a>
 
       <ul>
-        <li><a href="source/api/index.html#project_pkg.drivers.sim.probe">(in module project_pkg.drivers.sim)</a>
+        <li><a href="source/api/index.html#framecraft.skills.SkillSummary.path">(framecraft.skills.SkillSummary attribute)</a>
 </li>
       </ul></li>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.project">project (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#framecraft.core.plan_edit_result">plan_edit_result() (in module framecraft.core)</a>
 </li>
-      <li>
-    project_pkg.cli
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary.presets">presets (framecraft.skills.SkillSummary attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.drivers.hardware.probe">probe() (in module framecraft.drivers.hardware)</a>
 
       <ul>
-        <li><a href="source/api/index.html#module-project_pkg.cli">module</a>
+        <li><a href="source/api/index.html#framecraft.drivers.sim.probe">(in module framecraft.drivers.sim)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li>
-    project_pkg.core
-
-      <ul>
-        <li><a href="source/api/index.html#module-project_pkg.core">module</a>
+      <li><a href="source/api/index.html#framecraft.drivers.adobe_bridge.probe_adobe_suite">probe_adobe_suite() (in module framecraft.drivers.adobe_bridge)</a>
 </li>
-      </ul></li>
-      <li>
-    project_pkg.drivers.hardware
-
-      <ul>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.hardware">module</a>
+      <li><a href="source/api/index.html#framecraft.drivers.open_render.probe_ffmpeg_encoders">probe_ffmpeg_encoders() (in module framecraft.drivers.open_render)</a>
 </li>
-      </ul></li>
-      <li>
-    project_pkg.drivers.sim
-
-      <ul>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.sim">module</a>
+      <li><a href="source/api/index.html#framecraft.ingest.probe_ffmpeg_filters">probe_ffmpeg_filters() (in module framecraft.ingest)</a>
 </li>
-      </ul></li>
+      <li><a href="source/api/index.html#framecraft.ingest.probe_media">probe_media() (in module framecraft.ingest)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.project">project (framecraft.core.RunResult attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult">RunResult (class in project_pkg.core)</a>
+      <li><a href="source/api/index.html#framecraft.timeline.remap_words_to_timeline">remap_words_to_timeline() (in module framecraft.timeline)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.drivers.open_render.render_open_mp4">render_open_mp4() (in module framecraft.drivers.open_render)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.render_result">render_result() (in module framecraft.core)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat.role">role (framecraft.ingest.EnergyBeat attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.webapp.run_studio_server">run_studio_server() (in module framecraft.webapp)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.RunResult">RunResult (class in framecraft.core)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -920,11 +1196,31 @@ window.runMermaid = runMermaid;</script>
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.status">status (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.sample_rate">sample_rate (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.motion_spec.save_motion_spec">save_motion_spec() (in module framecraft.motion_spec)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.timeline.save_timeline_otio">save_timeline_otio() (in module framecraft.timeline)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.drivers.open_render.select_video_encoder">select_video_encoder() (in module framecraft.drivers.open_render)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.SilenceInterval">SilenceInterval (class in framecraft.ingest)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.summary">summary (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary">SkillSummary (class in framecraft.skills)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary.slug">slug (framecraft.skills.SkillSummary attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.SilenceInterval.start">start (framecraft.ingest.SilenceInterval attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#framecraft.ingest.WordToken.start">(framecraft.ingest.WordToken attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.status">status (framecraft.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.summary">summary (framecraft.core.RunResult attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -932,7 +1228,57 @@ window.runMermaid = runMermaid;</script>
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.to_dict">to_dict() (project_pkg.core.RunResult method)</a>
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary.tags">tags (framecraft.skills.SkillSummary attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat.time_s">time_s (framecraft.ingest.EnergyBeat attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.RunResult.to_dict">to_dict() (framecraft.core.RunResult method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#framecraft.ingest.EnergyBeat.to_dict">(framecraft.ingest.EnergyBeat method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.to_dict">(framecraft.ingest.MediaProbe method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.ingest.SilenceInterval.to_dict">(framecraft.ingest.SilenceInterval method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.ingest.WordToken.to_dict">(framecraft.ingest.WordToken method)</a>
+</li>
+        <li><a href="source/api/index.html#framecraft.skills.SkillSummary.to_dict">(framecraft.skills.SkillSummary method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.transcribe_words">transcribe_words() (in module framecraft.ingest)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.motion_spec.validate_safe_zones">validate_safe_zones() (in module framecraft.motion_spec)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.core.validate_safe_zones_result">validate_safe_zones_result() (in module framecraft.core)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.skills.SkillSummary.version">version (framecraft.skills.SkillSummary attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.video_codec">video_codec (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.MediaProbe.width">width (framecraft.ingest.MediaProbe attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#framecraft.ingest.WordToken.word">word (framecraft.ingest.WordToken attribute)</a>
+</li>
+      <li><a href="source/api/index.html#framecraft.ingest.WordToken">WordToken (class in framecraft.ingest)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -984,7 +1330,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

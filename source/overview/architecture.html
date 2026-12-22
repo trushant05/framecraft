@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Architecture &#8212; Project Name Documentation</title>
+    <title>Architecture &#8212; FrameCraft Documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c2a1108c" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -381,7 +381,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
                 }
             );
@@ -407,7 +407,7 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
     }
 );
@@ -417,15 +417,16 @@ window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'source/overview/architecture';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="../../_static/logo.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Changelog" href="changelog.html" />
+    <link rel="next" title="Implementation Blueprint &amp; Trilogy Context" href="implementation.html" />
     <link rel="prev" title="Overview" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -556,7 +557,7 @@ window.runMermaid = runMermaid;</script>
     <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">FrameCraft</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -570,7 +571,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/framecraft" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -581,7 +582,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/framecraft/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -597,7 +598,7 @@ window.runMermaid = runMermaid;</script>
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../../index.html">
-                    Project Name
+                    FrameCraft
                 </a>
             </li>
         </ul>
@@ -605,6 +606,7 @@ window.runMermaid = runMermaid;</script>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -619,7 +621,7 @@ window.runMermaid = runMermaid;</script>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../usage/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/examples.html">Worked Examples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/components.html">UI Components</a></li>
 </ul>
 </details></li>
@@ -687,7 +689,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -704,7 +706,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/edit/main/docs/source/overview/architecture.md" target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft/edit/main/docs/source/overview/architecture.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -721,7 +723,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2Fsource/overview/architecture.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft/issues/new?title=Issue%20on%20page%20%2Fsource/overview/architecture.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -844,7 +846,8 @@ window.runMermaid = runMermaid;</script>
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-diagram">System Diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-dataflow">System Dataflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#five-layer-pipeline-design">Five-Layer Pipeline Design</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-responsibilities">Module Responsibilities</a></li>
 </ul>
             </nav>
@@ -859,18 +862,41 @@ window.runMermaid = runMermaid;</script>
                   
   <section class="tex2jax_ignore mathjax_ignore" id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<section id="system-diagram">
-<h2>System Diagram<a class="headerlink" href="#system-diagram" title="Link to this heading">#</a></h2>
+<section id="system-dataflow">
+<h2>System Dataflow<a class="headerlink" href="#system-dataflow" title="Link to this heading">#</a></h2>
 <pre  class="mermaid">
         flowchart TD
-    USER[Operator or AI Agent Harness] --&gt; SKILL[skills/project-skill/SKILL.md]
-    SKILL --&gt; CLI[project-cli&lt;br/&gt;src/project_pkg/cli.py]
-    CLI --&gt; CORE[Core Orchestrator&lt;br/&gt;src/project_pkg/core.py]
-    CORE --&gt;|&quot;--mode sim&quot;| SIM[Simulation Driver&lt;br/&gt;src/project_pkg/drivers/sim.py]
-    CORE --&gt;|&quot;--mode hardware --confirm&quot;| HW[Hardware Driver&lt;br/&gt;src/project_pkg/drivers/hardware.py]
-    SIM --&gt; RESULT[RunResult JSON + Artifacts]
-    HW --&gt; RESULT
+    USER[&quot;Creator / PPLX 27B Harness&quot;] --&gt; SKILL[&quot;Modular Skill Library&lt;br/&gt;skills/*/SKILL.md (6 skills)&quot;]
+    SKILL --&gt; CLI[&quot;Compact JSON CLI&lt;br/&gt;src/framecraft/cli.py&quot;]
+    CLI --&gt; CORE[&quot;Core Orchestrator + Safety Gate&lt;br/&gt;src/framecraft/core.py&quot;]
+
+    CORE --&gt; INGEST[&quot;Local Media Intelligence&lt;br/&gt;src/framecraft/ingest.py&quot;]
+    INGEST --&gt; OTIO[&quot;OpenTimelineIO IR + ASS/SRT&lt;br/&gt;src/framecraft/timeline.py&quot;]
+    OTIO --&gt; MSPEC[&quot;Motion Spec + Safe-Zone Validator&lt;br/&gt;src/framecraft/motion_spec.py&quot;]
+
+    MSPEC --&gt;|&quot;--backend open (--mode sim)&quot;| OPEN[&quot;FFmpeg NVENC / libx264 Renderer&lt;br/&gt;src/framecraft/drivers/open_render.py&quot;]
+    MSPEC --&gt;|&quot;--backend open (React/TS)&quot;| REMOTION[&quot;Remotion Starter Studio&lt;br/&gt;remotion/src/FrameCraftComp.tsx&quot;]
+    MSPEC --&gt;|&quot;--backend adobe (staged)&quot;| EXPORTERS[&quot;Premiere XML + AE JSX Exporters&lt;br/&gt;src/framecraft/exporters/&quot;]
+    EXPORTERS --&gt;|&quot;--dispatch --confirm&quot;| BRIDGE[&quot;Adobe UXP Plugin + aerender&lt;br/&gt;src/framecraft/drivers/adobe_bridge.py&quot;]
+
+    OPEN --&gt; WEB[&quot;Obsidian Local Web Studio :8090&lt;br/&gt;src/framecraft/webapp.py&quot;]
+    BRIDGE --&gt; WEB
     </pre></section>
+<section id="five-layer-pipeline-design">
+<h2>Five-Layer Pipeline Design<a class="headerlink" href="#five-layer-pipeline-design" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Modular Design Skill Library (<code class="docutils literal notranslate"><span class="pre">skills/</span></code>):</strong> Declarative Markdown playbooks parsed by <code class="docutils literal notranslate"><span class="pre">framecraft.skills</span></code> without third-party YAML dependencies. Both <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code> and the Web Studio Skill Browser query the same single source of truth.</p></li>
+<li><p><strong>Local Media Intelligence (<code class="docutils literal notranslate"><span class="pre">framecraft.ingest</span></code>):</strong> Runs local <code class="docutils literal notranslate"><span class="pre">ffprobe</span></code>, <code class="docutils literal notranslate"><span class="pre">ffmpeg</span> <span class="pre">silencedetect</span></code>, energy beat extraction, and word-level timestamps (<code class="docutils literal notranslate"><span class="pre">faster-whisper</span></code> when installed, sidecar JSON, or speech-cadence fallback). Ships with <code class="docutils literal notranslate"><span class="pre">generate-sample</span></code> so <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">sim</span></code> produces authentic multi-segment audio/video fixtures.</p></li>
+<li><p><strong>Universal Timeline IR (<code class="docutils literal notranslate"><span class="pre">framecraft.timeline</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">framecraft.motion_spec</span></code>):</strong> Emits OpenTimelineIO-compatible 5-track timelines (<code class="docutils literal notranslate"><span class="pre">V1</span> <span class="pre">A-Roll</span></code>, <code class="docutils literal notranslate"><span class="pre">V2</span> <span class="pre">B-Roll</span></code>, <code class="docutils literal notranslate"><span class="pre">V3</span> <span class="pre">Motion</span> <span class="pre">Graphics</span></code>, <code class="docutils literal notranslate"><span class="pre">A1</span> <span class="pre">Dialogue</span></code>, <code class="docutils literal notranslate"><span class="pre">A2</span> <span class="pre">Music</span></code>) paired with <code class="docutils literal notranslate"><span class="pre">motion_spec.json</span></code>, <code class="docutils literal notranslate"><span class="pre">.ass</span></code> active-word kinetic subtitles, <code class="docutils literal notranslate"><span class="pre">.srt</span></code>, and YouTube chapter markers. Every visual bounding box is verified by <code class="docutils literal notranslate"><span class="pre">validate_safe_zones()</span></code>.</p></li>
+<li><p><strong>Dual Execution Backends (<code class="docutils literal notranslate"><span class="pre">framecraft.exporters</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">framecraft.drivers</span></code>):</strong></p>
+<ul class="simple">
+<li><p><strong>Adobe Creative Cloud Connector (<code class="docutils literal notranslate"><span class="pre">--backend</span> <span class="pre">adobe</span></code>):</strong> Generates valid Final Cut Pro 7 XML (<code class="docutils literal notranslate"><span class="pre">xmeml</span> <span class="pre">version=&quot;4&quot;</span></code>) for Premiere Pro, ExtendScript (<code class="docutils literal notranslate"><span class="pre">.jsx</span></code>) for After Effects Essential Graphics / MOGRTs, and a local queue consumed by <code class="docutils literal notranslate"><span class="pre">adobe/premiere-uxp/</span></code>.</p></li>
+<li><p><strong>Open Local Renderer (<code class="docutils literal notranslate"><span class="pre">--backend</span> <span class="pre">open</span></code>):</strong> Probes <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> + <code class="docutils literal notranslate"><span class="pre">ffmpeg</span> <span class="pre">-encoders</span></code> to auto-select <code class="docutils literal notranslate"><span class="pre">h264_nvenc</span></code> on RTX PRO 5000 with seamless <code class="docutils literal notranslate"><span class="pre">libx264</span></code> fallback, and probes <code class="docutils literal notranslate"><span class="pre">ffmpeg</span> <span class="pre">-filters</span></code> to adapt cleanly to <code class="docutils literal notranslate"><span class="pre">ass</span></code>, <code class="docutils literal notranslate"><span class="pre">drawtext</span></code>, <code class="docutils literal notranslate"><span class="pre">drawbox</span></code>, <code class="docutils literal notranslate"><span class="pre">sidechaincompress</span></code>, and <code class="docutils literal notranslate"><span class="pre">loudnorm</span></code>. Also syncs directly to the <code class="docutils literal notranslate"><span class="pre">remotion/</span></code> React/TypeScript compositions.</p></li>
+</ul>
+</li>
+<li><p><strong>Interactive Obsidian Local Studio (<code class="docutils literal notranslate"><span class="pre">framecraft.webapp</span></code>):</strong> Zero-CDN Python <code class="docutils literal notranslate"><span class="pre">ThreadingHTTPServer</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0.0.0:8090</span></code>) providing visual timeline scrubbing, <code class="docutils literal notranslate"><span class="pre">16:9</span></code> / <code class="docutils literal notranslate"><span class="pre">9:16</span></code> live preview, Instagram safe-zone overlays, Skill Library browser, and REST endpoints shared with the Premiere Pro UXP plugin (<code class="docutils literal notranslate"><span class="pre">/api/adobe/queue</span></code>).</p></li>
+</ol>
+</section>
 <section id="module-responsibilities">
 <h2>Module Responsibilities<a class="headerlink" href="#module-responsibilities" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -881,25 +907,61 @@ window.runMermaid = runMermaid;</script>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><strong>CLI Layer</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/cli.py</span></code></p></td>
-<td class="text-left"><p>Argument parsing, subcommands, and compact JSON emission.</p></td>
+<tr class="row-even"><td class="text-left"><p><strong>Skill Registry</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/skills.py</span></code></p></td>
+<td class="text-left"><p>Discovers <code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code> frontmatter and centralizes safe-zone, caption, and color presets.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Core Workflow</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/core.py</span></code></p></td>
-<td class="text-left"><p>Domain orchestration, validation, and <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> safety gates.</p></td>
+<tr class="row-odd"><td class="text-left"><p><strong>Local Ingest</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/ingest.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ffprobe</span></code>, <code class="docutils literal notranslate"><span class="pre">silencedetect</span></code>, beat extraction, local Whisper/sidecar transcripts, and sample synthesis.</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><strong>Sim Driver</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/drivers/sim.py</span></code></p></td>
-<td class="text-left"><p>Zero-hardware digital twin or deterministic replay backend.</p></td>
+<tr class="row-even"><td class="text-left"><p><strong>Timeline IR</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/timeline.py</span></code></p></td>
+<td class="text-left"><p>Silence jump-cut remapping, OpenTimelineIO <code class="docutils literal notranslate"><span class="pre">Timeline.1</span></code> JSON, <code class="docutils literal notranslate"><span class="pre">.ass</span></code>, <code class="docutils literal notranslate"><span class="pre">.srt</span></code>, and chapters.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Hardware Driver</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/drivers/hardware.py</span></code></p></td>
-<td class="text-left"><p>Real device / SDK / LAN / sensor integration.</p></td>
+<tr class="row-odd"><td class="text-left"><p><strong>Motion Spec &amp; Validator</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/motion_spec.py</span></code></p></td>
+<td class="text-left"><p>Declarative overlay/caption spec builder and pixel-accurate <code class="docutils literal notranslate"><span class="pre">16:9</span></code>/<code class="docutils literal notranslate"><span class="pre">9:16</span></code> safe-zone gate.</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><strong>Agent Skill</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skills/project-skill/SKILL.md</span></code></p></td>
-<td class="text-left"><p>Optional instructions for local AI harnesses (e.g., Perplexity Portable Computer).</p></td>
+<tr class="row-even"><td class="text-left"><p><strong>Premiere XML Exporter</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/exporters/premiere_xml.py</span></code></p></td>
+<td class="text-left"><p>Emits validated <code class="docutils literal notranslate"><span class="pre">xmeml</span> <span class="pre">v4</span></code> XML sequences with cuts, audio tracks, and markers.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>After Effects Exporter</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/exporters/ae_jsx.py</span></code></p></td>
+<td class="text-left"><p>Generates <code class="docutils literal notranslate"><span class="pre">.jsx</span></code> ExtendScript for Essential Graphics/captions + <code class="docutils literal notranslate"><span class="pre">aerender</span></code> commands.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Adobe Bridge Driver</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/drivers/adobe_bridge.py</span></code></p></td>
+<td class="text-left"><p>Probes local Adobe CC binaries, manages UXP queue, and gates live dispatch with <code class="docutils literal notranslate"><span class="pre">--confirm</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Open FFmpeg Renderer</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/drivers/open_render.py</span></code></p></td>
+<td class="text-left"><p>Auto-selects <code class="docutils literal notranslate"><span class="pre">h264_nvenc</span></code> / <code class="docutils literal notranslate"><span class="pre">libx264</span></code>, composites overlays/captions, sidechain ducks, <code class="docutils literal notranslate"><span class="pre">-14</span> <span class="pre">LUFS</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Sim / Hardware Drivers</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/drivers/{sim,hardware}.py</span></code></p></td>
+<td class="text-left"><p>Zero-hardware <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">sim</span></code> runner and <code class="docutils literal notranslate"><span class="pre">--confirm</span></code>-gated <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">hardware</span></code> runner.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Core &amp; Compact CLI</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/{core,cli}.py</span></code></p></td>
+<td class="text-left"><p>Orchestration, safety gating, and <code class="docutils literal notranslate"><span class="pre">&lt;450</span></code>-token deterministic JSON CLI subcommands.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Obsidian Web Studio</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/framecraft/webapp.py</span></code></p></td>
+<td class="text-left"><p>Zero-CDN interactive local web editor (<code class="docutils literal notranslate"><span class="pre">:8090</span></code>) + UXP bridge HTTP API.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Premiere UXP Plugin</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">adobe/premiere-uxp/</span></code></p></td>
+<td class="text-left"><p>Premiere Pro v25+ UXP panel (<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>, <code class="docutils literal notranslate"><span class="pre">index.html</span></code>, <code class="docutils literal notranslate"><span class="pre">bridge.js</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>AE Starter Script</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">adobe/after-effects/apply_motion_spec.jsx</span></code></p></td>
+<td class="text-left"><p>Standalone ExtendScript applying any <code class="docutils literal notranslate"><span class="pre">motion_spec.json</span></code> directly inside After Effects.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Remotion Studio</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">remotion/src/{Root,FrameCraftComp}.tsx</span></code></p></td>
+<td class="text-left"><p>React/TypeScript <code class="docutils literal notranslate"><span class="pre">16:9</span></code> and <code class="docutils literal notranslate"><span class="pre">9:16</span></code> compositions driven by <code class="docutils literal notranslate"><span class="pre">motion_spec.json</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -928,11 +990,11 @@ window.runMermaid = runMermaid;</script>
       </div>
     </a>
     <a class="right-next"
-       href="changelog.html"
+       href="implementation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Changelog</p>
+        <p class="prev-next-title">Implementation Blueprint &amp; Trilogy Context</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -954,7 +1016,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-diagram">System Diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-dataflow">System Dataflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#five-layer-pipeline-design">Five-Layer Pipeline Design</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-responsibilities">Module Responsibilities</a></li>
 </ul>
   </nav></div>
@@ -989,7 +1052,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>project_pkg.drivers.sim &#8212; Project Name Documentation</title>
+    <title>framecraft.drivers.sim &#8212; FrameCraft Documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c2a1108c" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -380,7 +380,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
                 }
             );
@@ -406,23 +406,24 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
     }
 );
 
 window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/project_pkg/drivers/sim';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/framecraft/drivers/sim';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../../_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="../../../_static/logo.svg"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -551,7 +552,7 @@ window.runMermaid = runMermaid;</script>
     <img src="../../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">FrameCraft</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -565,7 +566,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/framecraft" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -576,7 +577,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/framecraft/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -592,7 +593,7 @@ window.runMermaid = runMermaid;</script>
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../../../index.html">
-                    Project Name
+                    FrameCraft
                 </a>
             </li>
         </ul>
@@ -600,6 +601,7 @@ window.runMermaid = runMermaid;</script>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../source/overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../source/overview/changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -614,7 +616,7 @@ window.runMermaid = runMermaid;</script>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../source/usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../source/usage/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../source/usage/examples.html">Worked Examples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../source/usage/components.html">UI Components</a></li>
 </ul>
 </details></li>
@@ -682,7 +684,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -699,7 +701,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2F_modules/project_pkg/drivers/sim.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/framecraft/issues/new?title=Issue%20on%20page%20%2F_modules/framecraft/drivers/sim.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -776,32 +778,141 @@ window.runMermaid = runMermaid;</script>
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <h1>Source code for project_pkg.drivers.sim</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Deterministic zero-hardware simulation/replay driver (default for reproducibility)."""</span>
+  <h1>Source code for framecraft.drivers.sim</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Deterministic zero-hardware / zero-Adobe-license simulation driver (--mode sim)."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.drivers.adobe_bridge</span><span class="w"> </span><span class="kn">import</span> <span class="n">export_adobe_bundle</span><span class="p">,</span> <span class="n">probe_adobe_suite</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.drivers.open_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_nvidia_gpu</span><span class="p">,</span> <span class="n">probe_ffmpeg_encoders</span><span class="p">,</span> <span class="n">render_open_mp4</span><span class="p">,</span> <span class="n">select_video_encoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.ingest</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_binary</span><span class="p">,</span> <span class="n">generate_sample_footage</span><span class="p">,</span> <span class="n">ingest_media</span><span class="p">,</span> <span class="n">probe_ffmpeg_filters</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.motion_spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_motion_spec</span><span class="p">,</span> <span class="n">save_motion_spec</span><span class="p">,</span> <span class="n">validate_safe_zones</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.skills</span><span class="w"> </span><span class="kn">import</span> <span class="n">discover_skills</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_otio_timeline</span><span class="p">,</span>
+    <span class="n">export_ass</span><span class="p">,</span>
+    <span class="n">export_srt</span><span class="p">,</span>
+    <span class="n">export_youtube_chapters</span><span class="p">,</span>
+    <span class="n">save_timeline_otio</span><span class="p">,</span>
+<span class="p">)</span>
+
 
 <div class="viewcode-block" id="probe">
-<a class="viewcode-back" href="../../../source/api/index.html#project_pkg.drivers.sim.probe">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">probe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return simulated backend readiness metrics."""</span>
+<a class="viewcode-back" href="../../../source/api/index.html#framecraft.drivers.sim.probe">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">probe</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"open"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Read-only probe verifying local toolchain readiness for ``--mode sim``."""</span>
+    <span class="n">ffmpeg_bin</span> <span class="o">=</span> <span class="n">find_binary</span><span class="p">(</span><span class="s2">"ffmpeg"</span><span class="p">)</span>
+    <span class="n">ffprobe_bin</span> <span class="o">=</span> <span class="n">find_binary</span><span class="p">(</span><span class="s2">"ffprobe"</span><span class="p">)</span>
+    <span class="n">encoders</span> <span class="o">=</span> <span class="n">probe_ffmpeg_encoders</span><span class="p">(</span><span class="n">ffmpeg_bin</span><span class="p">)</span>
+    <span class="n">filters</span> <span class="o">=</span> <span class="n">probe_ffmpeg_filters</span><span class="p">(</span><span class="n">ffmpeg_bin</span><span class="p">)</span>
+    <span class="n">gpu</span> <span class="o">=</span> <span class="n">detect_nvidia_gpu</span><span class="p">()</span>
+    <span class="n">selected_enc</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">select_video_encoder</span><span class="p">(</span><span class="s2">"auto"</span><span class="p">)</span>
+    <span class="n">adobe_info</span> <span class="o">=</span> <span class="n">probe_adobe_suite</span><span class="p">()</span>
+    <span class="n">skills</span> <span class="o">=</span> <span class="n">discover_skills</span><span class="p">()</span>
+
+    <span class="n">ready</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ffmpeg_bin</span> <span class="ow">and</span> <span class="n">ffprobe_bin</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
-        <span class="s2">"summary"</span><span class="p">:</span> <span class="s2">"Zero-hardware simulation driver ready."</span><span class="p">,</span>
-        <span class="s2">"metrics"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"backend"</span><span class="p">:</span> <span class="s2">"sim"</span><span class="p">,</span> <span class="s2">"cloud_credits_used"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span> <span class="k">if</span> <span class="n">ready</span> <span class="k">else</span> <span class="s2">"error"</span><span class="p">,</span>
+        <span class="s2">"summary"</span><span class="p">:</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"FrameCraft sim ready (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">skills</span><span class="p">)</span><span class="si">}</span><span class="s2"> skills, encoder=</span><span class="si">{</span><span class="n">selected_enc</span><span class="si">}</span><span class="s2">, backend=</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">)."</span>
+            <span class="k">if</span> <span class="n">ready</span>
+            <span class="k">else</span> <span class="s2">"Missing ffmpeg or ffprobe on PATH."</span>
+        <span class="p">),</span>
+        <span class="s2">"metrics"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"backend"</span><span class="p">:</span> <span class="n">backend</span><span class="p">,</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"sim"</span><span class="p">,</span>
+            <span class="s2">"ffmpeg_available"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ffmpeg_bin</span><span class="p">),</span>
+            <span class="s2">"ffprobe_available"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ffprobe_bin</span><span class="p">),</span>
+            <span class="s2">"selected_encoder"</span><span class="p">:</span> <span class="n">selected_enc</span><span class="p">,</span>
+            <span class="s2">"nvenc_available"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">gpu</span><span class="p">[</span><span class="s2">"available"</span><span class="p">]</span> <span class="ow">and</span> <span class="s2">"h264_nvenc"</span> <span class="ow">in</span> <span class="n">encoders</span><span class="p">),</span>
+            <span class="s2">"libass_available"</span><span class="p">:</span> <span class="s2">"ass"</span> <span class="ow">in</span> <span class="n">filters</span><span class="p">,</span>
+            <span class="s2">"loudnorm_available"</span><span class="p">:</span> <span class="s2">"loudnorm"</span> <span class="ow">in</span> <span class="n">filters</span><span class="p">,</span>
+            <span class="s2">"adobe_installed"</span><span class="p">:</span> <span class="n">adobe_info</span><span class="p">[</span><span class="s2">"adobe_installed"</span><span class="p">],</span>
+            <span class="s2">"skills_loaded"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">skills</span><span class="p">),</span>
+            <span class="s2">"cloud_credits_used"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="p">},</span>
     <span class="p">}</span></div>
 
 
 
 <div class="viewcode-block" id="execute">
-<a class="viewcode-back" href="../../../source/api/index.html#project_pkg.drivers.sim.execute">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Execute a deterministic simulated run."""</span>
+<a class="viewcode-back" href="../../../source/api/index.html#framecraft.drivers.sim.execute">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"open"</span><span class="p">,</span>
+    <span class="n">caption_preset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hormozi-bold"</span><span class="p">,</span>
+    <span class="n">color_preset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"obsidian-tech"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Execute the full deterministic end-to-end sample edit, Adobe staging, and MP4 render."""</span>
+    <span class="n">work_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span> <span class="ow">or</span> <span class="s2">"outputs/demo"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">work_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">sample</span> <span class="o">=</span> <span class="n">generate_sample_footage</span><span class="p">(</span><span class="n">work_dir</span><span class="p">)</span>
+    <span class="n">manifest</span> <span class="o">=</span> <span class="n">ingest_media</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"media_path"</span><span class="p">]),</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">work_dir</span><span class="p">)</span>
+
+    <span class="n">artifacts</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">safe_results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">renders</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">aspect</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"16:9"</span><span class="p">,</span> <span class="s2">"9:16"</span><span class="p">):</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="n">aspect</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
+        <span class="n">otio</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">remapped</span> <span class="o">=</span> <span class="n">build_otio_timeline</span><span class="p">(</span>
+            <span class="n">manifest</span><span class="p">,</span>
+            <span class="n">aspect</span><span class="o">=</span><span class="n">aspect</span><span class="p">,</span>
+            <span class="n">caption_preset</span><span class="o">=</span><span class="n">caption_preset</span><span class="p">,</span>
+            <span class="n">color_preset</span><span class="o">=</span><span class="n">color_preset</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">build_motion_spec</span><span class="p">(</span>
+            <span class="n">manifest</span><span class="p">,</span>
+            <span class="n">segments</span><span class="o">=</span><span class="n">segments</span><span class="p">,</span>
+            <span class="n">remapped_words</span><span class="o">=</span><span class="n">remapped</span><span class="p">,</span>
+            <span class="n">aspect</span><span class="o">=</span><span class="n">aspect</span><span class="p">,</span>
+            <span class="n">caption_preset</span><span class="o">=</span><span class="n">caption_preset</span><span class="p">,</span>
+            <span class="n">color_preset</span><span class="o">=</span><span class="n">color_preset</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">ass_path</span> <span class="o">=</span> <span class="n">export_ass</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"captions"</span><span class="p">],</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"captions_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.ass"</span><span class="p">,</span> <span class="n">aspect</span><span class="p">,</span> <span class="n">caption_preset</span><span class="p">)</span>
+        <span class="n">srt_path</span> <span class="o">=</span> <span class="n">export_srt</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"captions"</span><span class="p">],</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"captions_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.srt"</span><span class="p">)</span>
+        <span class="n">chapters_path</span> <span class="o">=</span> <span class="n">export_youtube_chapters</span><span class="p">(</span><span class="n">otio</span><span class="p">,</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"chapters_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.txt"</span><span class="p">)</span>
+        <span class="n">spec</span><span class="p">[</span><span class="s2">"subtitles"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ass"</span><span class="p">:</span> <span class="n">ass_path</span><span class="p">,</span> <span class="s2">"srt"</span><span class="p">:</span> <span class="n">srt_path</span><span class="p">,</span> <span class="s2">"chapters"</span><span class="p">:</span> <span class="n">chapters_path</span><span class="p">}</span>
+
+        <span class="n">otio_path</span> <span class="o">=</span> <span class="n">save_timeline_otio</span><span class="p">(</span><span class="n">otio</span><span class="p">,</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"timeline_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.otio.json"</span><span class="p">)</span>
+        <span class="n">spec_path</span> <span class="o">=</span> <span class="n">save_motion_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"motion_spec_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span>
+        <span class="n">sz</span> <span class="o">=</span> <span class="n">validate_safe_zones</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+        <span class="n">safe_results</span><span class="p">[</span><span class="n">aspect</span><span class="p">]</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">sz</span><span class="p">[</span><span class="s2">"passed"</span><span class="p">])</span>
+
+        <span class="n">artifacts</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"otio"</span><span class="p">:</span> <span class="n">otio_path</span><span class="p">,</span> <span class="s2">"motion_spec"</span><span class="p">:</span> <span class="n">spec_path</span><span class="p">,</span> <span class="s2">"ass"</span><span class="p">:</span> <span class="n">ass_path</span><span class="p">,</span> <span class="s2">"srt"</span><span class="p">:</span> <span class="n">srt_path</span><span class="p">}</span>
+
+        <span class="k">if</span> <span class="n">aspect</span> <span class="o">==</span> <span class="s2">"16:9"</span><span class="p">:</span>
+            <span class="n">adobe_out</span> <span class="o">=</span> <span class="n">export_adobe_bundle</span><span class="p">(</span><span class="n">otio</span><span class="p">,</span> <span class="n">spec</span><span class="p">,</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="s2">"adobe"</span><span class="p">,</span> <span class="n">dispatch</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">artifacts</span><span class="p">[</span><span class="s2">"adobe"</span><span class="p">]</span> <span class="o">=</span> <span class="n">adobe_out</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">backend</span> <span class="o">==</span> <span class="s2">"open"</span><span class="p">:</span>
+            <span class="n">render_info</span> <span class="o">=</span> <span class="n">render_open_mp4</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="s2">"renders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"framecraft_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.mp4"</span><span class="p">)</span>
+            <span class="n">renders</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span> <span class="o">=</span> <span class="n">render_info</span>
+
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
-        <span class="s2">"summary"</span><span class="p">:</span> <span class="s2">"Completed placeholder workflow in --mode sim."</span><span class="p">,</span>
-        <span class="s2">"metrics"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"backend"</span><span class="p">:</span> <span class="s2">"sim"</span><span class="p">,</span> <span class="s2">"elapsed_ms"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"cloud_credits_used"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">safe_results</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">else</span> <span class="s2">"error"</span><span class="p">,</span>
+        <span class="s2">"summary"</span><span class="p">:</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Completed full FrameCraft pipeline in --mode sim (--backend </span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">): "</span>
+            <span class="sa">f</span><span class="s2">"trimmed </span><span class="si">{</span><span class="n">manifest</span><span class="p">[</span><span class="s1">'total_silence_s'</span><span class="p">]</span><span class="si">}</span><span class="s2">s silence, passed 16:9 &amp; 9:16 safe zones, "</span>
+            <span class="sa">f</span><span class="s2">"exported Adobe XML/JSX, and rendered </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">renders</span><span class="p">)</span><span class="si">}</span><span class="s2"> MP4 masters."</span>
+        <span class="p">),</span>
+        <span class="s2">"metrics"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"backend"</span><span class="p">:</span> <span class="n">backend</span><span class="p">,</span>
+            <span class="s2">"workspace"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">work_dir</span><span class="p">),</span>
+            <span class="s2">"silences_detected"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">manifest</span><span class="p">[</span><span class="s2">"silences"</span><span class="p">]),</span>
+            <span class="s2">"safe_zones_16x9"</span><span class="p">:</span> <span class="n">safe_results</span><span class="p">[</span><span class="s2">"16:9"</span><span class="p">],</span>
+            <span class="s2">"safe_zones_9x16"</span><span class="p">:</span> <span class="n">safe_results</span><span class="p">[</span><span class="s2">"9:16"</span><span class="p">],</span>
+            <span class="s2">"premiere_xml"</span><span class="p">:</span> <span class="n">artifacts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"adobe"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"premiere_xml"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="s2">"after_effects_jsx"</span><span class="p">:</span> <span class="n">artifacts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"adobe"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"after_effects_jsx"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="s2">"render_16x9_mp4"</span><span class="p">:</span> <span class="n">renders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"16x9"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"output_path"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="s2">"render_9x16_mp4"</span><span class="p">:</span> <span class="n">renders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"9x16"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"output_path"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="s2">"encoder_used"</span><span class="p">:</span> <span class="n">renders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"16x9"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"encoder_used"</span><span class="p">,</span> <span class="s2">"staged"</span><span class="p">),</span>
+            <span class="s2">"cloud_credits_used"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="p">},</span>
     <span class="p">}</span></div>
 
 </pre></div>
@@ -851,7 +962,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

@@ -2,9 +2,10 @@
 
 ## Prerequisites
 
-- **Python:** 3.10+
-- **OS:** Linux (Ubuntu 22.04/24.04), macOS, or Windows (PowerShell / WSL2)
-- **Optional Hardware:** Replace with GPU / Jetson / robot / printer requirements when running `--mode hardware`.
+- **Recommended (Zero-Config):** [Pixi](https://pixi.sh/) `0.63+` automatically installs Python `3.10–3.12`, `ffmpeg`, `ffprobe`, and optional `remotion` (`nodejs`) / `docs` (`sphinx`) environments across Linux, macOS, and Windows.
+- **Alternative:** Python `3.10+` + system `ffmpeg` / `ffprobe` (`>= 6.1`), or **Docker** (`docker compose`).
+- **Optional Hardware Acceleration:** NVIDIA RTX GPU (e.g., **Dell Pro Max Mobile RTX PRO 5000 24 GB**) with NVENC drivers for hardware `h264_nvenc` encoding and local `faster-whisper` GPU inference.
+- **Optional Pro NLE Bridge:** Licensed **Adobe Premiere Pro** (`v25+` for UXP panel, any version for FCP7 XML import) and **Adobe After Effects** (`aerender` / ExtendScript).
 
 :::{admonition} Synced Platform Selector
 :class: tip
@@ -12,7 +13,7 @@
 Picking **Linux**, **macOS**, or **Windows** on any tab below persists in your browser and updates every command block across the entire documentation site.
 :::
 
-## Local Python Setup
+## Option A: Pixi Workspace (Recommended)
 
 ::::{tab-set}
 :sync-group: platform
@@ -21,10 +22,10 @@ Picking **Linux**, **macOS**, or **Windows** on any tab below persists in your b
 :sync: linux
 
 ```bash
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
-bash scripts/install.sh
-source .venv/bin/activate
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run smoke-test
 ```
 :::
 
@@ -32,10 +33,10 @@ source .venv/bin/activate
 :sync: macos
 
 ```zsh
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
-bash scripts/install.sh
-source .venv/bin/activate
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run smoke-test
 ```
 :::
 
@@ -43,69 +44,140 @@ source .venv/bin/activate
 :sync: windows
 
 ```powershell
-git clone https://github.com/trushant05/project-slug.git
-cd project-slug
+git clone https://github.com/trushant05/framecraft.git
+cd framecraft
+pixi install
+pixi run demo-render
+pixi run test
+```
+:::
+
+::::
+
+## Option B: Standard Python Virtual Environment
+
+::::{tab-set}
+:sync-group: platform
+
+:::{tab-item} Linux
+:sync: linux
+
+```bash
+sudo apt-get update && sudo apt-get install -y ffmpeg
+FRAMECRAFT_USE_VENV=1 bash scripts/install.sh
+source .venv/bin/activate
+bash scripts/smoke_test.sh
+```
+:::
+
+:::{tab-item} macOS
+:sync: macos
+
+```zsh
+brew install ffmpeg
+FRAMECRAFT_USE_VENV=1 bash scripts/install.sh
+source .venv/bin/activate
+bash scripts/smoke_test.sh
+```
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+winget install Gyan.FFmpeg
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .
+framecraft status --mode sim
+framecraft run --mode sim
 ```
 :::
 
 ::::
 
-## Documentation Environment (Optional)
+## Option C: Docker Compose (Studio App + Live Docs)
 
 ::::{tab-set}
 :sync-group: platform
 
 :::{tab-item} Linux
 :sync: linux
-
-```bash
-source .venv/bin/activate
-pip install -r docker/requirements.txt
-sphinx-build -b html -E -a -W --keep-going docs docs/_build/html
-
-# Live auto-reloading preview at http://localhost:8000
-sphinx-autobuild docs docs/_build/html --port 8000
-```
-:::
-
-:::{tab-item} macOS
-:sync: macos
-
-```zsh
-source .venv/bin/activate
-pip install -r docker/requirements.txt
-sphinx-build -b html -E -a -W --keep-going docs docs/_build/html
-
-# Live auto-reloading preview at http://localhost:8000
-sphinx-autobuild docs docs/_build/html --port 8000
-```
-:::
-
-:::{tab-item} Windows
-:sync: windows
-
-```powershell
-.venv\Scripts\Activate.ps1
-pip install -r docker\requirements.txt
-sphinx-build -b html -E -a -W --keep-going docs docs\_build\html
-
-# Live auto-reloading preview at http://localhost:8000
-sphinx-autobuild docs docs\_build\html --port 8000
-```
-:::
-
-::::
-
-:::{dropdown} Docker Compose Live Docs Preview
-:icon: container
 
 ```bash
 cd docker
 docker compose up --build
+# Studio Web UI: http://localhost:8090
+# Live Docs:     http://localhost:8000
 ```
-
-Open `http://localhost:8000` in your browser for live-reloading documentation without installing Python dependencies on the host.
 :::
+
+:::{tab-item} macOS
+:sync: macos
+
+```zsh
+cd docker
+docker compose up --build
+# Studio Web UI: http://localhost:8090
+# Live Docs:     http://localhost:8000
+```
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+cd docker
+docker compose up --build
+# Studio Web UI: http://localhost:8090
+# Live Docs:     http://localhost:8000
+```
+:::
+
+::::
+
+## Optional Environments (`remotion` & `docs`)
+
+::::{tab-set}
+:sync-group: platform
+
+:::{tab-item} Linux
+:sync: linux
+
+```bash
+# Build strict zero-warning Sphinx docs via Pixi
+pixi run -e docs docs-build
+
+# Launch Remotion React/TS motion-graphics studio
+pixi run -e remotion remotion-install
+pixi run -e remotion remotion-studio
+```
+:::
+
+:::{tab-item} macOS
+:sync: macos
+
+```zsh
+# Build strict zero-warning Sphinx docs via Pixi
+pixi run -e docs docs-build
+
+# Launch Remotion React/TS motion-graphics studio
+pixi run -e remotion remotion-install
+pixi run -e remotion remotion-studio
+```
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+# Build strict zero-warning Sphinx docs via Pixi
+pixi run -e docs docs-build
+
+# Launch Remotion React/TS motion-graphics studio
+pixi run -e remotion remotion-install
+pixi run -e remotion remotion-studio
+```
+:::
+
+::::

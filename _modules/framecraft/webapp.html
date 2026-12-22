@@ -1,0 +1,1585 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>framecraft.webapp &#8212; FrameCraft Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c2a1108c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=de5a9c30"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/framecraft/webapp';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
+    <link rel="icon" href="../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-dark" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">FrameCraft</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Project Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/framecraft" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/framecraft/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    FrameCraft
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/changelog.html">Changelog</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/getting_started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/examples.html">Worked Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/components.html">UI Components</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API &amp; References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/references/index.html">References &amp; License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/trushant05/framecraft" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/trushant05/framecraft/issues/new?title=Issue%20on%20page%20%2F_modules/framecraft/webapp.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for framecraft.webapp</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Self-contained Obsidian Dark Interactive Local Studio Web Editor (0 external CDNs)."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">http</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseHTTPRequestHandler</span><span class="p">,</span> <span class="n">ThreadingHTTPServer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mimetypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlparse</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.core</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">export_adobe_result</span><span class="p">,</span>
+    <span class="n">generate_sample_result</span><span class="p">,</span>
+    <span class="n">get_status</span><span class="p">,</span>
+    <span class="n">plan_edit_result</span><span class="p">,</span>
+    <span class="n">render_result</span><span class="p">,</span>
+    <span class="n">validate_safe_zones_result</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">framecraft.skills</span><span class="w"> </span><span class="kn">import</span> <span class="n">discover_skills</span><span class="p">,</span> <span class="n">get_skill</span>
+
+
+<span class="n">STUDIO_HTML</span> <span class="o">=</span> <span class="s2">"""&lt;!DOCTYPE html&gt;</span>
+<span class="s2">&lt;html lang="en"&gt;</span>
+<span class="s2">&lt;head&gt;</span>
+<span class="s2">&lt;meta charset="UTF-8" /&gt;</span>
+<span class="s2">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</span>
+<span class="s2">&lt;title&gt;FrameCraft Studio — Local AI Video Editor&lt;/title&gt;</span>
+<span class="s2">&lt;style&gt;</span>
+<span class="s2">  :root {</span>
+<span class="s2">    --bg: #050505;</span>
+<span class="s2">    --surface: #0b0b0e;</span>
+<span class="s2">    --surface-2: #121218;</span>
+<span class="s2">    --border: #1e1e26;</span>
+<span class="s2">    --text: #f4f4f6;</span>
+<span class="s2">    --muted: #8e8e9c;</span>
+<span class="s2">    --accent: #a78bfa;</span>
+<span class="s2">    --accent-soft: rgba(167, 139, 250, 0.14);</span>
+<span class="s2">    --green: #76b900;</span>
+<span class="s2">    --cyan: #38bdf8;</span>
+<span class="s2">    --red: #ef4444;</span>
+<span class="s2">    --amber: #f59e0b;</span>
+<span class="s2">  }</span>
+<span class="s2">  * { box-sizing: border-box; }</span>
+<span class="s2">  body {</span>
+<span class="s2">    margin: 0;</span>
+<span class="s2">    background: var(--bg);</span>
+<span class="s2">    color: var(--text);</span>
+<span class="s2">    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;</span>
+<span class="s2">    font-size: 13px;</span>
+<span class="s2">    line-height: 1.45;</span>
+<span class="s2">  }</span>
+<span class="s2">  header {</span>
+<span class="s2">    display: flex;</span>
+<span class="s2">    align-items: center;</span>
+<span class="s2">    justify-content: space-between;</span>
+<span class="s2">    padding: 12px 20px;</span>
+<span class="s2">    background: var(--surface);</span>
+<span class="s2">    border-bottom: 1px solid var(--border);</span>
+<span class="s2">    gap: 12px;</span>
+<span class="s2">    flex-wrap: wrap;</span>
+<span class="s2">  }</span>
+<span class="s2">  .brand { display: flex; align-items: center; gap: 10px; }</span>
+<span class="s2">  .dot {</span>
+<span class="s2">    width: 10px; height: 10px; border-radius: 50%;</span>
+<span class="s2">    background: var(--accent); box-shadow: 0 0 12px var(--accent);</span>
+<span class="s2">  }</span>
+<span class="s2">  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }</span>
+<span class="s2">  .badge {</span>
+<span class="s2">    font-size: 11px; padding: 3px 8px; border-radius: 999px;</span>
+<span class="s2">    border: 1px solid rgba(167, 139, 250, 0.35);</span>
+<span class="s2">    background: var(--accent-soft); color: #c4b5fd; font-weight: 500;</span>
+<span class="s2">  }</span>
+<span class="s2">  .badge.green { border-color: rgba(118,185,0,0.4); background: rgba(118,185,0,0.14); color: #a3e635; }</span>
+<span class="s2">  .actions { display: flex; gap: 8px; flex-wrap: wrap; }</span>
+<span class="s2">  button, select {</span>
+<span class="s2">    background: var(--surface-2); color: var(--text);</span>
+<span class="s2">    border: 1px solid var(--border); border-radius: 7px;</span>
+<span class="s2">    padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;</span>
+<span class="s2">  }</span>
+<span class="s2">  button:hover { border-color: var(--accent); }</span>
+<span class="s2">  button.primary { background: var(--accent); color: #050505; border-color: var(--accent); }</span>
+<span class="s2">  button.primary:hover { background: #c4b5fd; }</span>
+<span class="s2">  button.active { border-color: var(--accent); background: var(--accent-soft); color: #c4b5fd; }</span>
+<span class="s2">  main {</span>
+<span class="s2">    display: grid;</span>
+<span class="s2">    grid-template-columns: 270px 1fr 330px;</span>
+<span class="s2">    gap: 12px;</span>
+<span class="s2">    padding: 12px;</span>
+<span class="s2">    min-height: calc(100vh - 58px);</span>
+<span class="s2">  }</span>
+<span class="s2">  @media (max-width: 1120px) {</span>
+<span class="s2">    main { grid-template-columns: 1fr; }</span>
+<span class="s2">  }</span>
+<span class="s2">  .panel {</span>
+<span class="s2">    background: var(--surface);</span>
+<span class="s2">    border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 10px;</span>
+<span class="s2">    display: flex;</span>
+<span class="s2">    flex-direction: column;</span>
+<span class="s2">    overflow: hidden;</span>
+<span class="s2">  }</span>
+<span class="s2">  .panel-hdr {</span>
+<span class="s2">    padding: 10px 14px;</span>
+<span class="s2">    border-bottom: 1px solid var(--border);</span>
+<span class="s2">    display: flex;</span>
+<span class="s2">    align-items: center;</span>
+<span class="s2">    justify-content: space-between;</span>
+<span class="s2">    font-weight: 600;</span>
+<span class="s2">    font-size: 12px;</span>
+<span class="s2">    letter-spacing: 0.04em;</span>
+<span class="s2">    text-transform: uppercase;</span>
+<span class="s2">    color: var(--muted);</span>
+<span class="s2">  }</span>
+<span class="s2">  .panel-body { padding: 12px; overflow: auto; flex: 1; }</span>
+<span class="s2">  .skill-item {</span>
+<span class="s2">    border: 1px solid var(--border);</span>
+<span class="s2">    background: var(--surface-2);</span>
+<span class="s2">    border-radius: 8px;</span>
+<span class="s2">    padding: 10px;</span>
+<span class="s2">    margin-bottom: 8px;</span>
+<span class="s2">    cursor: pointer;</span>
+<span class="s2">  }</span>
+<span class="s2">  .skill-item:hover, .skill-item.selected { border-color: var(--accent); }</span>
+<span class="s2">  .skill-name { font-weight: 700; color: var(--text); margin-bottom: 3px; }</span>
+<span class="s2">  .skill-desc { font-size: 11px; color: var(--muted); }</span>
+<span class="s2">  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }</span>
+<span class="s2">  .pill {</span>
+<span class="s2">    font-size: 10px; padding: 2px 6px; border-radius: 5px;</span>
+<span class="s2">    background: #181822; border: 1px solid #262635; color: #c4b5fd;</span>
+<span class="s2">  }</span>
+<span class="s2">  .stage-wrap {</span>
+<span class="s2">    display: flex;</span>
+<span class="s2">    flex-direction: column;</span>
+<span class="s2">    align-items: center;</span>
+<span class="s2">    justify-content: center;</span>
+<span class="s2">    padding: 14px;</span>
+<span class="s2">    background: #07070a;</span>
+<span class="s2">    border-bottom: 1px solid var(--border);</span>
+<span class="s2">    min-height: 360px;</span>
+<span class="s2">  }</span>
+<span class="s2">  .canvas-frame {</span>
+<span class="s2">    position: relative;</span>
+<span class="s2">    background: #050505;</span>
+<span class="s2">    border: 1px solid #2a2a38;</span>
+<span class="s2">    border-radius: 8px;</span>
+<span class="s2">    overflow: hidden;</span>
+<span class="s2">    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);</span>
+<span class="s2">  }</span>
+<span class="s2">  .canvas-frame.aspect-16x9 { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; }</span>
+<span class="s2">  .canvas-frame.aspect-9x16 { height: 390px; aspect-ratio: 9 / 16; }</span>
+<span class="s2">  .canvas-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }</span>
+<span class="s2">  .safe-overlay {</span>
+<span class="s2">    position: absolute; inset: 0; pointer-events: none; display: none;</span>
+<span class="s2">  }</span>
+<span class="s2">  .safe-overlay.visible { display: block; }</span>
+<span class="s2">  .sz-top {</span>
+<span class="s2">    position: absolute; left: 0; right: 0; top: 0; height: 13.02%;</span>
+<span class="s2">    background: rgba(239, 68, 68, 0.24); border-bottom: 1px dashed var(--red);</span>
+<span class="s2">    font-size: 10px; color: #fca5a5; padding: 3px 6px;</span>
+<span class="s2">  }</span>
+<span class="s2">  .sz-bottom {</span>
+<span class="s2">    position: absolute; left: 0; right: 0; bottom: 0; height: 19.79%;</span>
+<span class="s2">    background: rgba(239, 68, 68, 0.28); border-top: 1px dashed var(--red);</span>
+<span class="s2">    font-size: 10px; color: #fca5a5; padding: 3px 6px;</span>
+<span class="s2">  }</span>
+<span class="s2">  .sz-right {</span>
+<span class="s2">    position: absolute; top: 13.02%; bottom: 19.79%; right: 0; width: 12.96%;</span>
+<span class="s2">    background: rgba(245, 158, 11, 0.24); border-left: 1px dashed var(--amber);</span>
+<span class="s2">    font-size: 9px; color: #fcd34d; padding: 4px 2px; writing-mode: vertical-rl;</span>
+<span class="s2">  }</span>
+<span class="s2">  .sz-safe-16x9 {</span>
+<span class="s2">    position: absolute; left: 5%; right: 5%; top: 5%; bottom: 10%;</span>
+<span class="s2">    border: 1px dashed var(--green);</span>
+<span class="s2">  }</span>
+<span class="s2">  .timeline-panel { padding: 12px 14px; }</span>
+<span class="s2">  .scrubber-bar {</span>
+<span class="s2">    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;</span>
+<span class="s2">  }</span>
+<span class="s2">  .scrubber-bar input[type="range"] { flex: 1; accent-color: var(--accent); }</span>
+<span class="s2">  .track-row {</span>
+<span class="s2">    display: grid;</span>
+<span class="s2">    grid-template-columns: 125px 1fr;</span>
+<span class="s2">    align-items: center;</span>
+<span class="s2">    gap: 8px;</span>
+<span class="s2">    margin-bottom: 6px;</span>
+<span class="s2">  }</span>
+<span class="s2">  .track-label {</span>
+<span class="s2">    font-size: 11px; font-weight: 600; color: var(--muted);</span>
+<span class="s2">    background: #101016; border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 5px; padding: 5px 8px;</span>
+<span class="s2">  }</span>
+<span class="s2">  .track-lane {</span>
+<span class="s2">    position: relative;</span>
+<span class="s2">    height: 30px;</span>
+<span class="s2">    background: #09090d;</span>
+<span class="s2">    border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 5px;</span>
+<span class="s2">    overflow: hidden;</span>
+<span class="s2">  }</span>
+<span class="s2">  .clip-block {</span>
+<span class="s2">    position: absolute; top: 3px; bottom: 3px;</span>
+<span class="s2">    border-radius: 4px;</span>
+<span class="s2">    padding: 0 6px;</span>
+<span class="s2">    font-size: 10px; font-weight: 600;</span>
+<span class="s2">    display: flex; align-items: center;</span>
+<span class="s2">    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;</span>
+<span class="s2">  }</span>
+<span class="s2">  .clip-v1 { background: rgba(167,139,250,0.28); border: 1px solid #a78bfa; color: #f5f3ff; }</span>
+<span class="s2">  .clip-v2 { background: rgba(56,189,248,0.24); border: 1px solid #38bdf8; color: #e0f2fe; }</span>
+<span class="s2">  .clip-v3 { background: rgba(245,158,11,0.22); border: 1px solid #f59e0b; color: #fef3c7; }</span>
+<span class="s2">  .clip-a1 { background: rgba(118,185,0,0.24); border: 1px solid #76b900; color: #ecfccb; }</span>
+<span class="s2">  .clip-a2 { background: rgba(161,161,170,0.20); border: 1px solid #71717a; color: #e4e4e7; }</span>
+<span class="s2">  .playhead {</span>
+<span class="s2">    position: absolute; top: 0; bottom: 0; width: 2px;</span>
+<span class="s2">    background: var(--accent); pointer-events: none; z-index: 4;</span>
+<span class="s2">  }</span>
+<span class="s2">  pre {</span>
+<span class="s2">    margin: 0;</span>
+<span class="s2">    background: #07070b;</span>
+<span class="s2">    border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 7px;</span>
+<span class="s2">    padding: 10px;</span>
+<span class="s2">    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;</span>
+<span class="s2">    font-size: 11px;</span>
+<span class="s2">    color: #c4b5fd;</span>
+<span class="s2">    overflow: auto;</span>
+<span class="s2">    max-height: 340px;</span>
+<span class="s2">    white-space: pre-wrap;</span>
+<span class="s2">  }</span>
+<span class="s2">  .log-bar {</span>
+<span class="s2">    margin-top: 8px; padding: 8px 10px; border-radius: 6px;</span>
+<span class="s2">    background: #0d0d13; border: 1px solid var(--border);</span>
+<span class="s2">    font-family: ui-monospace, monospace; font-size: 11px; color: #a1a1aa;</span>
+<span class="s2">  }</span>
+<span class="s2">&lt;/style&gt;</span>
+<span class="s2">&lt;/head&gt;</span>
+<span class="s2">&lt;body&gt;</span>
+<span class="s2">&lt;header&gt;</span>
+<span class="s2">  &lt;div class="brand"&gt;</span>
+<span class="s2">    &lt;span class="dot"&gt;&lt;/span&gt;</span>
+<span class="s2">    &lt;span class="brand-title"&gt;FrameCraft Studio&lt;/span&gt;</span>
+<span class="s2">    &lt;span class="badge"&gt;Dell RTX PRO 5000 · Local PPLX 27B&lt;/span&gt;</span>
+<span class="s2">    &lt;span id="safeBadge" class="badge green"&gt;Safe Zones: Checking...&lt;/span&gt;</span>
+<span class="s2">  &lt;/div&gt;</span>
+<span class="s2">  &lt;div class="actions"&gt;</span>
+<span class="s2">    &lt;select id="captionPreset"&gt;</span>
+<span class="s2">      &lt;option value="hormozi-bold"&gt;Captions: hormozi-bold&lt;/option&gt;</span>
+<span class="s2">      &lt;option value="apple-keynote"&gt;Captions: apple-keynote&lt;/option&gt;</span>
+<span class="s2">      &lt;option value="tech-minimal"&gt;Captions: tech-minimal&lt;/option&gt;</span>
+<span class="s2">    &lt;/select&gt;</span>
+<span class="s2">    &lt;button id="btnAspect16" class="active"&gt;16:9 YouTube&lt;/button&gt;</span>
+<span class="s2">    &lt;button id="btnAspect9"&gt;9:16 Reels&lt;/button&gt;</span>
+<span class="s2">    &lt;button id="btnSafeToggle"&gt;Safe-Zone Overlay&lt;/button&gt;</span>
+<span class="s2">    &lt;button id="btnPlan"&gt;Plan Sample Edit&lt;/button&gt;</span>
+<span class="s2">    &lt;button id="btnAdobe"&gt;Export Adobe XML/JSX&lt;/button&gt;</span>
+<span class="s2">    &lt;button id="btnRender" class="primary"&gt;Render Local MP4&lt;/button&gt;</span>
+<span class="s2">  &lt;/div&gt;</span>
+<span class="s2">&lt;/header&gt;</span>
+
+<span class="s2">&lt;main&gt;</span>
+<span class="s2">  &lt;!-- Left: Modular Design Skill Library Browser --&gt;</span>
+<span class="s2">  &lt;section class="panel"&gt;</span>
+<span class="s2">    &lt;div class="panel-hdr"&gt;</span>
+<span class="s2">      &lt;span&gt;Design Skill Library&lt;/span&gt;</span>
+<span class="s2">      &lt;span id="skillCount"&gt;0&lt;/span&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">    &lt;div class="panel-body"&gt;</span>
+<span class="s2">      &lt;div id="skillsList"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;div id="skillDetail" style="margin-top:10px;"&gt;&lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  &lt;/section&gt;</span>
+
+<span class="s2">  &lt;!-- Center: Canvas Preview + Multi-Track Timeline --&gt;</span>
+<span class="s2">  &lt;section class="panel"&gt;</span>
+<span class="s2">    &lt;div class="panel-hdr"&gt;</span>
+<span class="s2">      &lt;span id="stageLabel"&gt;Preview Stage · 16:9 YouTube (1920×1080)&lt;/span&gt;</span>
+<span class="s2">      &lt;span id="encoderLabel"&gt;0 Cloud Credits&lt;/span&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">    &lt;div class="stage-wrap"&gt;</span>
+<span class="s2">      &lt;div id="canvasFrame" class="canvas-frame aspect-16x9"&gt;</span>
+<span class="s2">        &lt;video id="videoPlayer" controls playsinline muted&gt;&lt;/video&gt;</span>
+<span class="s2">        &lt;div id="safeOverlay9" class="safe-overlay"&gt;</span>
+<span class="s2">          &lt;div class="sz-top"&gt;IG Top Chrome (250px)&lt;/div&gt;</span>
+<span class="s2">          &lt;div class="sz-right"&gt;IG Action Rail (140px)&lt;/div&gt;</span>
+<span class="s2">          &lt;div class="sz-bottom"&gt;IG Bottom Caption &amp;amp; CTA Chrome (380px)&lt;/div&gt;</span>
+<span class="s2">        &lt;/div&gt;</span>
+<span class="s2">        &lt;div id="safeOverlay16" class="safe-overlay"&gt;</span>
+<span class="s2">          &lt;div class="sz-safe-16x9"&gt;&lt;/div&gt;</span>
+<span class="s2">        &lt;/div&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+
+<span class="s2">    &lt;div class="timeline-panel"&gt;</span>
+<span class="s2">      &lt;div class="scrubber-bar"&gt;</span>
+<span class="s2">        &lt;strong style="font-size:11px; color:#c4b5fd;"&gt;TIMELINE&lt;/strong&gt;</span>
+<span class="s2">        &lt;input id="playheadSlider" type="range" min="0" max="1000" value="0" /&gt;</span>
+<span class="s2">        &lt;span id="timeReadout" style="font-family:monospace; font-size:11px; color:#f4f4f6;"&gt;0.00s / 0.00s&lt;/span&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div id="tracksContainer"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;div id="actionLog" class="log-bar"&gt;Ready. Select an aspect ratio or click Render Local MP4.&lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  &lt;/section&gt;</span>
+
+<span class="s2">  &lt;!-- Right: Live motion_spec.json &amp; Safe-Zone Telemetry --&gt;</span>
+<span class="s2">  &lt;section class="panel"&gt;</span>
+<span class="s2">    &lt;div class="panel-hdr"&gt;</span>
+<span class="s2">      &lt;span&gt;Live motion_spec.json&lt;/span&gt;</span>
+<span class="s2">      &lt;button id="btnValidate" style="padding:3px 8px; font-size:10px;"&gt;Validate Safe Zones&lt;/button&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">    &lt;div class="panel-body"&gt;</span>
+<span class="s2">      &lt;pre id="specPreview"&gt;Loading workspace...&lt;/pre&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  &lt;/section&gt;</span>
+<span class="s2">&lt;/main&gt;</span>
+
+<span class="s2">&lt;script&gt;</span>
+<span class="s2">  let currentAspect = "16:9";</span>
+<span class="s2">  let showSafeZones = true;</span>
+<span class="s2">  let currentSpec = null;</span>
+
+<span class="s2">  const logEl = document.getElementById("actionLog");</span>
+<span class="s2">  const specEl = document.getElementById("specPreview");</span>
+<span class="s2">  const videoEl = document.getElementById("videoPlayer");</span>
+<span class="s2">  const sliderEl = document.getElementById("playheadSlider");</span>
+<span class="s2">  const timeEl = document.getElementById("timeReadout");</span>
+
+<span class="s2">  function setLog(msg) { logEl.textContent = msg; }</span>
+
+<span class="s2">  async function loadSkills() {</span>
+<span class="s2">    const res = await fetch("/api/skills");</span>
+<span class="s2">    const data = await res.json();</span>
+<span class="s2">    document.getElementById("skillCount").textContent = `$</span><span class="si">{data.skills.length}</span><span class="s2"> skills`;</span>
+<span class="s2">    const list = document.getElementById("skillsList");</span>
+<span class="s2">    list.innerHTML = "";</span>
+<span class="s2">    data.skills.forEach((s) =&gt; {</span>
+<span class="s2">      const div = document.createElement("div");</span>
+<span class="s2">      div.className = "skill-item";</span>
+<span class="s2">      div.innerHTML = `</span>
+<span class="s2">        &lt;div class="skill-name"&gt;$</span><span class="si">{s.name}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">        &lt;div class="skill-desc"&gt;$</span><span class="si">{s.description}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">        &lt;div class="pill-row"&gt;${(s.presets || []).map(p =&gt; `&lt;span class="pill"&gt;$</span><span class="si">{p}</span><span class="s2">&lt;/span&gt;`).join("")}&lt;/div&gt;</span>
+<span class="s2">      `;</span>
+<span class="s2">      div.onclick = async () =&gt; {</span>
+<span class="s2">        document.querySelectorAll(".skill-item").forEach(el =&gt; el.classList.remove("selected"));</span>
+<span class="s2">        div.classList.add("selected");</span>
+<span class="s2">        const r = await fetch(`/api/skills/${encodeURIComponent(s.slug)}`);</span>
+<span class="s2">        const d = await r.json();</span>
+<span class="s2">        document.getElementById("skillDetail").innerHTML = `&lt;pre&gt;${(d.markdown || "").slice(0, 900)}&lt;/pre&gt;`;</span>
+<span class="s2">      };</span>
+<span class="s2">      list.appendChild(div);</span>
+<span class="s2">    });</span>
+<span class="s2">  }</span>
+
+<span class="s2">  function updateSafeOverlays() {</span>
+<span class="s2">    const o9 = document.getElementById("safeOverlay9");</span>
+<span class="s2">    const o16 = document.getElementById("safeOverlay16");</span>
+<span class="s2">    o9.classList.toggle("visible", showSafeZones &amp;&amp; currentAspect === "9:16");</span>
+<span class="s2">    o16.classList.toggle("visible", showSafeZones &amp;&amp; currentAspect === "16:9");</span>
+<span class="s2">    document.getElementById("btnSafeToggle").classList.toggle("active", showSafeZones);</span>
+<span class="s2">  }</span>
+
+<span class="s2">  function renderTracks(spec) {</span>
+<span class="s2">    const container = document.getElementById("tracksContainer");</span>
+<span class="s2">    container.innerHTML = "";</span>
+<span class="s2">    if (!spec || !spec.canvas) return;</span>
+<span class="s2">    const dur = Math.max(0.5, Number(spec.canvas.duration_s || 6.0));</span>
+<span class="s2">    const pct = (t) =&gt; `${Math.max(0, Math.min(100, (t / dur) * 100)).toFixed(2)}%`;</span>
+
+<span class="s2">    const lanes = [</span>
+<span class="s2">      {</span>
+<span class="s2">        label: "V1 A-Roll", cls: "clip-v1",</span>
+<span class="s2">        items: (spec.cuts || []).map(c =&gt; ({ start: c.timeline_start, end: c.timeline_end, name: c.id }))</span>
+<span class="s2">      },</span>
+<span class="s2">      {</span>
+<span class="s2">        label: "V2 B-Roll", cls: "clip-v2",</span>
+<span class="s2">        items: [{ start: dur * 0.34, end: Math.min(dur, dur * 0.62), name: "Proof Cutaway Slot" }]</span>
+<span class="s2">      },</span>
+<span class="s2">      {</span>
+<span class="s2">        label: "V3 Motion GFX", cls: "clip-v3",</span>
+<span class="s2">        items: (spec.overlays || []).filter(o =&gt; o.type !== "sfx_cue").map(o =&gt; ({ start: o.start, end: o.end, name: o.type }))</span>
+<span class="s2">      },</span>
+<span class="s2">      {</span>
+<span class="s2">        label: "A1 Dialogue", cls: "clip-a1",</span>
+<span class="s2">        items: (spec.cuts || []).map(c =&gt; ({ start: c.timeline_start, end: c.timeline_end, name: "-14 LUFS Speech" }))</span>
+<span class="s2">      },</span>
+<span class="s2">      {</span>
+<span class="s2">        label: "A2 Music", cls: "clip-a2",</span>
+<span class="s2">        items: spec.music_path ? [{ start: 0, end: dur, name: "Sidechain Ducked (-18 dB)" }] : []</span>
+<span class="s2">      }</span>
+<span class="s2">    ];</span>
+
+<span class="s2">    lanes.forEach((lane) =&gt; {</span>
+<span class="s2">      const row = document.createElement("div");</span>
+<span class="s2">      row.className = "track-row";</span>
+<span class="s2">      const laneHtml = lane.items.map(it =&gt; {</span>
+<span class="s2">        const left = (it.start / dur) * 100;</span>
+<span class="s2">        const width = Math.max(4, ((it.end - it.start) / dur) * 100);</span>
+<span class="s2">        return `&lt;div class="clip-block $</span><span class="si">{lane.cls}</span><span class="s2">" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;" title="$</span><span class="si">{it.name}</span><span class="s2"> ($</span><span class="si">{it.start}</span><span class="s2">s - $</span><span class="si">{it.end}</span><span class="s2">s)"&gt;$</span><span class="si">{it.name}</span><span class="s2">&lt;/div&gt;`;</span>
+<span class="s2">      }).join("");</span>
+<span class="s2">      row.innerHTML = `</span>
+<span class="s2">        &lt;div class="track-label"&gt;$</span><span class="si">{lane.label}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">        &lt;div class="track-lane"&gt;$</span><span class="si">{laneHtml}</span><span class="s2">&lt;div class="playhead" style="left:0%;"&gt;&lt;/div&gt;&lt;/div&gt;</span>
+<span class="s2">      `;</span>
+<span class="s2">      container.appendChild(row);</span>
+<span class="s2">    });</span>
+<span class="s2">    timeEl.textContent = `0.00s / ${dur.toFixed(2)}s`;</span>
+<span class="s2">  }</span>
+
+<span class="s2">  async function refreshWorkspace() {</span>
+<span class="s2">    const tag = currentAspect.replace(":", "x");</span>
+<span class="s2">    const res = await fetch(`/api/workspace?aspect=${encodeURIComponent(currentAspect)}`);</span>
+<span class="s2">    const data = await res.json();</span>
+<span class="s2">    currentSpec = data.motion_spec;</span>
+
+<span class="s2">    const frame = document.getElementById("canvasFrame");</span>
+<span class="s2">    frame.className = `canvas-frame aspect-$</span><span class="si">{tag}</span><span class="s2">`;</span>
+<span class="s2">    document.getElementById("stageLabel").textContent =</span>
+<span class="s2">      currentAspect === "16:9"</span>
+<span class="s2">        ? "Preview Stage · 16:9 YouTube (1920×1080)"</span>
+<span class="s2">        : "Preview Stage · 9:16 Instagram Reels (1080×1920)";</span>
+<span class="s2">    document.getElementById("btnAspect16").classList.toggle("active", currentAspect === "16:9");</span>
+<span class="s2">    document.getElementById("btnAspect9").classList.toggle("active", currentAspect === "9:16");</span>
+<span class="s2">    updateSafeOverlays();</span>
+
+<span class="s2">    if (currentSpec) {</span>
+<span class="s2">      specEl.textContent = JSON.stringify(currentSpec, null, 2);</span>
+<span class="s2">      renderTracks(currentSpec);</span>
+<span class="s2">    } else {</span>
+<span class="s2">      specEl.textContent = "No motion_spec found yet. Click 'Plan Sample Edit' to generate.";</span>
+<span class="s2">    }</span>
+
+<span class="s2">    const badge = document.getElementById("safeBadge");</span>
+<span class="s2">    if (data.safe_zone &amp;&amp; data.safe_zone.passed) {</span>
+<span class="s2">      badge.textContent = `Safe Zones ($</span><span class="si">{currentAspect}</span><span class="s2">): PASS`;</span>
+<span class="s2">      badge.className = "badge green";</span>
+<span class="s2">    } else if (data.safe_zone) {</span>
+<span class="s2">      badge.textContent = `Safe Zones ($</span><span class="si">{currentAspect}</span><span class="s2">): $</span><span class="si">{data.safe_zone.violation_count}</span><span class="s2"> VIOLATIONS`;</span>
+<span class="s2">      badge.className = "badge";</span>
+<span class="s2">    }</span>
+
+<span class="s2">    if (data.video_url) {</span>
+<span class="s2">      videoEl.src = `$</span><span class="si">{data.video_url}</span><span class="s2">?t=${Date.now()}`;</span>
+<span class="s2">    } else {</span>
+<span class="s2">      videoEl.removeAttribute("src");</span>
+<span class="s2">      videoEl.load();</span>
+<span class="s2">    }</span>
+<span class="s2">  }</span>
+
+<span class="s2">  sliderEl.addEventListener("input", () =&gt; {</span>
+<span class="s2">    const dur = currentSpec ? Number(currentSpec.canvas.duration_s || 6.0) : 6.0;</span>
+<span class="s2">    const ratio = Number(sliderEl.value) / 1000;</span>
+<span class="s2">    const t = ratio * dur;</span>
+<span class="s2">    timeEl.textContent = `${t.toFixed(2)}s / ${dur.toFixed(2)}s`;</span>
+<span class="s2">    document.querySelectorAll(".playhead").forEach(ph =&gt; { ph.style.left = `${(ratio * 100).toFixed(2)}%`; });</span>
+<span class="s2">    if (videoEl.readyState &gt;= 1) { videoEl.currentTime = Math.min(videoEl.duration || dur, t); }</span>
+<span class="s2">  });</span>
+
+<span class="s2">  videoEl.addEventListener("timeupdate", () =&gt; {</span>
+<span class="s2">    const dur = currentSpec ? Number(currentSpec.canvas.duration_s || 6.0) : (videoEl.duration || 6.0);</span>
+<span class="s2">    const ratio = Math.min(1, videoEl.currentTime / Math.max(0.1, dur));</span>
+<span class="s2">    sliderEl.value = String(Math.round(ratio * 1000));</span>
+<span class="s2">    timeEl.textContent = `${videoEl.currentTime.toFixed(2)}s / ${dur.toFixed(2)}s`;</span>
+<span class="s2">    document.querySelectorAll(".playhead").forEach(ph =&gt; { ph.style.left = `${(ratio * 100).toFixed(2)}%`; });</span>
+<span class="s2">  });</span>
+
+<span class="s2">  document.getElementById("btnAspect16").onclick = () =&gt; { currentAspect = "16:9"; refreshWorkspace(); };</span>
+<span class="s2">  document.getElementById("btnAspect9").onclick = () =&gt; { currentAspect = "9:16"; refreshWorkspace(); };</span>
+<span class="s2">  document.getElementById("btnSafeToggle").onclick = () =&gt; { showSafeZones = !showSafeZones; updateSafeOverlays(); };</span>
+
+<span class="s2">  document.getElementById("btnPlan").onclick = async () =&gt; {</span>
+<span class="s2">    setLog("Generating sample A-roll, detecting silences, and planning OTIO + motion_spec...");</span>
+<span class="s2">    const preset = document.getElementById("captionPreset").value;</span>
+<span class="s2">    const res = await fetch("/api/plan", {</span>
+<span class="s2">      method: "POST",</span>
+<span class="s2">      headers: { "Content-Type": "application/json" },</span>
+<span class="s2">      body: JSON.stringify({ caption_preset: preset })</span>
+<span class="s2">    });</span>
+<span class="s2">    const out = await res.json();</span>
+<span class="s2">    setLog(out.summary || JSON.stringify(out));</span>
+<span class="s2">    await refreshWorkspace();</span>
+<span class="s2">  };</span>
+
+<span class="s2">  document.getElementById("btnValidate").onclick = async () =&gt; {</span>
+<span class="s2">    const res = await fetch("/api/validate", {</span>
+<span class="s2">      method: "POST",</span>
+<span class="s2">      headers: { "Content-Type": "application/json" },</span>
+<span class="s2">      body: JSON.stringify({ aspect: currentAspect })</span>
+<span class="s2">    });</span>
+<span class="s2">    const out = await res.json();</span>
+<span class="s2">    setLog(out.summary || JSON.stringify(out));</span>
+<span class="s2">    await refreshWorkspace();</span>
+<span class="s2">  };</span>
+
+<span class="s2">  document.getElementById("btnAdobe").onclick = async () =&gt; {</span>
+<span class="s2">    setLog("Exporting Adobe Premiere Pro FCP7 XML + After Effects ExtendScript JSX...");</span>
+<span class="s2">    const res = await fetch("/api/export-adobe", {</span>
+<span class="s2">      method: "POST",</span>
+<span class="s2">      headers: { "Content-Type": "application/json" },</span>
+<span class="s2">      body: JSON.stringify({ aspect: currentAspect })</span>
+<span class="s2">    });</span>
+<span class="s2">    const out = await res.json();</span>
+<span class="s2">    setLog(`$</span><span class="si">{out.summary}</span><span class="s2"> | XML: ${out.metrics?.premiere_xml || ""}`);</span>
+<span class="s2">  };</span>
+
+<span class="s2">  document.getElementById("btnRender").onclick = async () =&gt; {</span>
+<span class="s2">    setLog(`Rendering $</span><span class="si">{currentAspect}</span><span class="s2"> MP4 locally via FFmpeg/NVENC...`);</span>
+<span class="s2">    const res = await fetch("/api/render", {</span>
+<span class="s2">      method: "POST",</span>
+<span class="s2">      headers: { "Content-Type": "application/json" },</span>
+<span class="s2">      body: JSON.stringify({ aspect: currentAspect })</span>
+<span class="s2">    });</span>
+<span class="s2">    const out = await res.json();</span>
+<span class="s2">    setLog(out.summary || JSON.stringify(out));</span>
+<span class="s2">    await refreshWorkspace();</span>
+<span class="s2">  };</span>
+
+<span class="s2">  loadSkills();</span>
+<span class="s2">  refreshWorkspace();</span>
+<span class="s2">&lt;/script&gt;</span>
+<span class="s2">&lt;/body&gt;</span>
+<span class="s2">&lt;/html&gt;</span>
+<span class="s2">"""</span>
+
+
+<div class="viewcode-block" id="dispatch_request">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.webapp.dispatch_request">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dispatch_request</span><span class="p">(</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">workspace_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Route a Studio Web Editor HTTP request without requiring a live socket.</span>
+
+<span class="sd">    Returns ``(status_code, content_type, response_bytes)``.</span>
+<span class="sd">    """</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="n">raw_path</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">parsed</span><span class="o">.</span><span class="n">path</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_json_resp</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">status</span><span class="p">,</span> <span class="s2">"application/json; charset=utf-8"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"/index.html"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">),</span> <span class="s2">"text/html; charset=utf-8"</span><span class="p">,</span> <span class="n">STUDIO_HTML</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/status"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">get_status</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"sim"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/skills"</span><span class="p">:</span>
+            <span class="n">skills</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">discover_skills</span><span class="p">()]</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"skills"</span><span class="p">:</span> <span class="n">skills</span><span class="p">})</span>
+
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/api/skills/"</span><span class="p">):</span>
+            <span class="n">slug</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/api/skills/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+            <span class="n">skill</span> <span class="o">=</span> <span class="n">get_skill</span><span class="p">(</span><span class="n">slug</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">skill</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Skill '</span><span class="si">{</span><span class="n">slug</span><span class="si">}</span><span class="s2">' not found"</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">skill</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/workspace"</span><span class="p">:</span>
+            <span class="n">aspect</span> <span class="o">=</span> <span class="s2">"9:16"</span> <span class="k">if</span> <span class="s2">"9%3A16"</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">query</span> <span class="ow">or</span> <span class="s2">"9:16"</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">query</span> <span class="k">else</span> <span class="s2">"16:9"</span>
+            <span class="n">tag</span> <span class="o">=</span> <span class="n">aspect</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
+            <span class="n">spec_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"motion_spec_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.json"</span>
+            <span class="n">otio_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"timeline_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.otio.json"</span>
+            <span class="n">mp4_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="s2">"renders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"framecraft_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.mp4"</span>
+
+            <span class="n">spec</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">spec_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span> <span class="k">if</span> <span class="n">spec_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">otio</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">otio_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span> <span class="k">if</span> <span class="n">otio_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">sz</span> <span class="o">=</span> <span class="n">validate_safe_zones_result</span><span class="p">(</span><span class="n">spec_file</span><span class="p">)</span><span class="o">.</span><span class="n">metrics</span> <span class="k">if</span> <span class="n">spec_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"workspace"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">workspace_dir</span><span class="p">),</span>
+                    <span class="s2">"aspect"</span><span class="p">:</span> <span class="n">aspect</span><span class="p">,</span>
+                    <span class="s2">"motion_spec"</span><span class="p">:</span> <span class="n">spec</span><span class="p">,</span>
+                    <span class="s2">"timeline_otio"</span><span class="p">:</span> <span class="n">otio</span><span class="p">,</span>
+                    <span class="s2">"safe_zone"</span><span class="p">:</span> <span class="n">sz</span><span class="p">,</span>
+                    <span class="s2">"video_url"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"/media/renders/framecraft_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.mp4"</span> <span class="k">if</span> <span class="n">mp4_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/adobe/queue"</span><span class="p">:</span>
+            <span class="n">queue_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="s2">"adobe"</span> <span class="o">/</span> <span class="s2">"uxp_bridge_queue.json"</span>
+            <span class="k">if</span> <span class="n">queue_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">queue_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)))</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"schema_version"</span><span class="p">:</span> <span class="s2">"framecraft.adobe_queue.v1"</span><span class="p">,</span> <span class="s2">"jobs"</span><span class="p">:</span> <span class="p">[]})</span>
+
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/media/"</span><span class="p">):</span>
+            <span class="n">rel</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"/media/"</span><span class="p">)</span> <span class="p">:]</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="p">(</span><span class="n">workspace_dir</span> <span class="o">/</span> <span class="n">rel</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">workspace_dir</span><span class="o">.</span><span class="n">resolve</span><span class="p">()))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">target</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Asset not found"</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">))</span>
+            <span class="n">ctype</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mimetypes</span><span class="o">.</span><span class="n">guess_type</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="p">))</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">),</span> <span class="p">(</span><span class="n">ctype</span> <span class="ow">or</span> <span class="s2">"application/octet-stream"</span><span class="p">),</span> <span class="n">target</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Not found"</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">body</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="n">aspect</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aspect"</span><span class="p">,</span> <span class="s2">"16:9"</span><span class="p">))</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="n">aspect</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/plan"</span><span class="p">:</span>
+            <span class="n">sample_mp4</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="s2">"sample_aroll.mp4"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">sample_mp4</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="n">generate_sample_result</span><span class="p">(</span><span class="n">output_dir</span><span class="o">=</span><span class="n">workspace_dir</span><span class="p">)</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">plan_edit_result</span><span class="p">(</span>
+                <span class="n">input_path</span><span class="o">=</span><span class="n">sample_mp4</span><span class="p">,</span>
+                <span class="n">output_dir</span><span class="o">=</span><span class="n">workspace_dir</span><span class="p">,</span>
+                <span class="n">aspect</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span>
+                <span class="n">caption_preset</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"caption_preset"</span><span class="p">,</span> <span class="s2">"hormozi-bold"</span><span class="p">)),</span>
+                <span class="n">color_preset</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"color_preset"</span><span class="p">,</span> <span class="s2">"obsidian-tech"</span><span class="p">)),</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/validate"</span><span class="p">:</span>
+            <span class="n">spec_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"motion_spec_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.json"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">spec_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">:</span> <span class="s2">"Plan edit first."</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">BAD_REQUEST</span><span class="p">))</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">validate_safe_zones_result</span><span class="p">(</span><span class="n">spec_file</span><span class="p">,</span> <span class="n">auto_fix</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"auto_fix"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)))</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/export-adobe"</span><span class="p">:</span>
+            <span class="n">spec_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"motion_spec_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.json"</span>
+            <span class="n">otio_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"timeline_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.otio.json"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">spec_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">otio_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">:</span> <span class="s2">"Plan edit first."</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">BAD_REQUEST</span><span class="p">))</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">export_adobe_result</span><span class="p">(</span>
+                <span class="n">timeline_path</span><span class="o">=</span><span class="n">otio_file</span><span class="p">,</span>
+                <span class="n">spec_path</span><span class="o">=</span><span class="n">spec_file</span><span class="p">,</span>
+                <span class="n">output_dir</span><span class="o">=</span><span class="n">workspace_dir</span> <span class="o">/</span> <span class="s2">"adobe"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/render"</span><span class="p">:</span>
+            <span class="n">spec_file</span> <span class="o">=</span> <span class="n">workspace_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"motion_spec_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.json"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">spec_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">:</span> <span class="s2">"Plan edit first."</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">BAD_REQUEST</span><span class="p">))</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">render_result</span><span class="p">(</span>
+                <span class="n">spec_path</span><span class="o">=</span><span class="n">spec_file</span><span class="p">,</span>
+                <span class="n">backend</span><span class="o">=</span><span class="s2">"open"</span><span class="p">,</span>
+                <span class="n">mode</span><span class="o">=</span><span class="s2">"sim"</span><span class="p">,</span>
+                <span class="n">output_dir</span><span class="o">=</span><span class="n">workspace_dir</span> <span class="o">/</span> <span class="s2">"renders"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">_json_resp</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="n">_json_resp</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Not found"</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">HTTPStatus</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_create_handler</span><span class="p">(</span><span class="n">workspace_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseHTTPRequestHandler</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Create a request handler class bound to a specific FrameCraft workspace directory."""</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">StudioHandler</span><span class="p">(</span><span class="n">BaseHTTPRequestHandler</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">log_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: A002</span>
+            <span class="c1"># Keep server stdout tidy during tests and CLI usage</span>
+            <span class="k">return</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_response</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="n">content_type</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Length"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Access-Control-Allow-Origin"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">content_type</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"video/"</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Accept-Ranges"</span><span class="p">,</span> <span class="s2">"bytes"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">end_headers</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_read_body_json</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+            <span class="n">length</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Content-Length"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"0"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">{}</span>
+            <span class="n">raw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">length</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="k">if</span> <span class="n">raw</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">{}</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">do_GET</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: N802</span>
+            <span class="n">status</span><span class="p">,</span> <span class="n">ctype</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">dispatch_request</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">workspace_dir</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_write</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">ctype</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">do_POST</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: N802</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_body_json</span><span class="p">()</span>
+            <span class="n">status</span><span class="p">,</span> <span class="n">ctype</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">dispatch_request</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">workspace_dir</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">body</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_write</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">ctype</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">StudioHandler</span>
+
+
+<div class="viewcode-block" id="create_studio_server">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.webapp.create_studio_server">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_studio_server</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.0.0.0"</span><span class="p">,</span>
+    <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8090</span><span class="p">,</span>
+    <span class="n">workspace</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"outputs/demo"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ThreadingHTTPServer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create a configured FrameCraft Studio ``ThreadingHTTPServer`` instance."""</span>
+    <span class="n">ws</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">workspace</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ThreadingHTTPServer</span><span class="p">((</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="p">),</span> <span class="n">_create_handler</span><span class="p">(</span><span class="n">ws</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="run_studio_server">
+<a class="viewcode-back" href="../../source/api/index.html#framecraft.webapp.run_studio_server">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_studio_server</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.0.0.0"</span><span class="p">,</span>
+    <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8090</span><span class="p">,</span>
+    <span class="n">workspace</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"outputs/demo"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Start the interactive Obsidian Studio Web UI and block until interrupted."""</span>
+    <span class="n">server</span> <span class="o">=</span> <span class="n">create_studio_server</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="n">workspace</span><span class="o">=</span><span class="n">workspace</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"framecraft"</span><span class="p">,</span>
+                <span class="s2">"command"</span><span class="p">:</span> <span class="s2">"serve"</span><span class="p">,</span>
+                <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+                <span class="s2">"url"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"http://</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"workspace"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">workspace</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span>
+            <span class="p">},</span>
+            <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">server</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">server</span><span class="o">.</span><span class="n">server_close</span><span class="p">()</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Trushant Adeshara
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Trushant Adeshara.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 22, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
