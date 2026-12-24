@@ -125,14 +125,20 @@ ipython_config.py
 .pixi/
 .pixi
 
-# FrameCraft local media, renders & Node studio caches
+# FrameCraft local media, renders, voice/vision models, Adobe binaries & Node studio caches
 outputs/
 media/
+models/
+.certs/
 remotion/node_modules/
 remotion/out/
 *.mp4
 *.mov
 *.mkv
+*.webm
+*.wav
+*.aep
+*.prproj
 
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
 __pypackages__/

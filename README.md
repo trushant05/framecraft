@@ -57,6 +57,23 @@ bash scripts/smoke_test.sh
 
 ---
 
+## Perplexity Portable Computer Setup (Dell Pro Max Mobile · RTX PRO 5000)
+
+Install **Perplexity Portable Computer** locally on your **Dell Pro Max 16 / 18 Plus (NVIDIA RTX PRO 5000, 24 GB VRAM)**, enable **`PPLX 27B`** (0 cloud credits), and point it at [skills/framecraft/SKILL.md](skills/framecraft/SKILL.md):
+
+- **Windows (recommended when using licensed Adobe Premiere Pro & After Effects):** Install the Perplexity app for Windows (`perplexity.ai/hub/products/computer-for-windows`) and enable **`PPLX 27B`** under Settings.
+- **Linux (`PPLX 27B`):**
+  ```bash
+  sudo curl -fsSL https://packages.perplexity.ai/perplexity.gpg -o /usr/share/keyrings/perplexity.gpg
+  echo "deb [signed-by=/usr/share/keyrings/perplexity.gpg] https://packages.perplexity.ai/deb stable main" \
+    | sudo tee /etc/apt/sources.list.d/perplexity.list
+  sudo apt-get update && sudo apt-get install -y perplexity
+  ```
+
+For the full Dell Pro Max Mobile production engineering checklist, two-stage Adobe After Effects / UXP connector spec, Remotion + NVENC roadmap, and agent handoff guide, see [AGENTS.md](AGENTS.md).
+
+---
+
 ## Adobe Creative Cloud Setup Guide (`--backend adobe`)
 
 ```bash
