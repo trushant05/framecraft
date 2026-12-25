@@ -4,8 +4,50 @@
 
 - **Recommended (Zero-Config):** [Pixi](https://pixi.sh/) `0.63+` automatically installs Python `3.10–3.12`, `ffmpeg`, `ffprobe`, and optional `remotion` (`nodejs`) / `docs` (`sphinx`) environments across Linux, macOS, and Windows.
 - **Alternative:** Python `3.10+` + system `ffmpeg` / `ffprobe` (`>= 6.1`), or **Docker** (`docker compose`).
-- **Optional Hardware Acceleration:** NVIDIA RTX GPU (e.g., **Dell Pro Max Mobile RTX PRO 5000 24 GB**) with NVENC drivers for hardware `h264_nvenc` encoding and local `faster-whisper` GPU inference.
-- **Optional Pro NLE Bridge:** Licensed **Adobe Premiere Pro** (`v25+` for UXP panel, any version for FCP7 XML import) and **Adobe After Effects** (`aerender` / ExtendScript).
+- **Optional Hardware Acceleration:** NVIDIA RTX GPU (e.g., **Dell Pro Max 16 / 18 Plus, RTX PRO 5000 24 GB**) with NVENC drivers for hardware `h264_nvenc` encoding and local `faster-whisper` GPU inference.
+- **Optional Pro NLE Bridge:** Licensed **Adobe Premiere Pro** (`v25+` for UXP panel, any version for FCP7 XML import) and **Adobe After Effects** (`AfterFX` / `aerender` / ExtendScript).
+
+## Perplexity Portable Computer Setup (Dell Pro Max Mobile · RTX PRO 5000)
+
+Install **Perplexity Portable Computer** locally on your Dell Pro Max 16 / 18 Plus Mobile, enable **`PPLX 27B`** (**0 cloud credits**; RTX PRO workstations run `PPLX 27B` only), and point it at `skills/framecraft/SKILL.md`:
+
+::::{tab-set}
+:sync-group: platform
+
+:::{tab-item} Linux
+:sync: linux
+
+```bash
+sudo curl -fsSL https://packages.perplexity.ai/perplexity.gpg -o /usr/share/keyrings/perplexity.gpg
+echo "deb [signed-by=/usr/share/keyrings/perplexity.gpg] https://packages.perplexity.ai/deb stable main" \
+  | sudo tee /etc/apt/sources.list.d/perplexity.list
+sudo apt-get update
+sudo apt-get install -y perplexity
+```
+:::
+
+:::{tab-item} macOS
+:sync: macos
+
+```zsh
+# For zero-cloud local editing & Adobe CC / Remotion development on macOS, use Pixi below.
+# Target hackathon local inference runs on Dell Pro Max Mobile (Windows or Linux) with PPLX 27B.
+pixi install
+```
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+# Recommended when combining Perplexity Portable Computer with licensed Adobe Creative Cloud:
+# Install the Perplexity app for Windows:
+#   https://perplexity.ai/hub/products/computer-for-windows
+# Then open Settings -> Local Models and enable PPLX 27B (0 cloud credits).
+```
+:::
+
+::::
 
 :::{admonition} Synced Platform Selector
 :class: tip

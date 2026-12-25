@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Implementation Blueprint &amp; Trilogy Context &#8212; FrameCraft Documentation</title>
+    <title>Implementation Blueprint &amp; Dell Pro Max Mobile Build Plan &#8212; FrameCraft Documentation</title>
   
   
   
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -248,7 +248,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Implementation Blueprint &amp; Trilogy Context</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Implementation Blueprint &amp; Dell Pro Max Mobile Build Plan</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -478,7 +478,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Implementation Blueprint & Trilogy Context</h1>
+    <h1>Implementation Blueprint & Dell Pro Max Mobile Build Plan</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -489,8 +489,9 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connected-hackathon-trilogy-100-standalone-repos">Connected Hackathon Trilogy (100% Standalone Repos)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modular-6-skill-design-library-skills-skill-md">Modular 6-Skill Design Library (<code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code>)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-backend-integration-specification">Dual Backend Integration Specification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extensible-modular-design-skill-library-skills-skill-md">Extensible Modular Design Skill Library (<code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-backend-protocol-safe-zone-matrix">Dual Backend Protocol &amp; Safe-Zone Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#milestone-dell-pro-max-mobile-build-roadmap">7-Milestone Dell Pro Max Mobile Build Roadmap</a></li>
 </ul>
             </nav>
         </div>
@@ -502,16 +503,16 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="implementation-blueprint-trilogy-context">
-<span id="implementation-blueprint--trilogy-context"></span><h1>Implementation Blueprint &amp; Trilogy Context<a class="headerlink" href="#implementation-blueprint-trilogy-context" title="Link to this heading">#</a></h1>
-<p>This page provides the complete implementation specification, Adobe Creative Cloud connector protocol, and agent handoff details for <strong>FrameCraft</strong> (mirrored for coding agents in root <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>).</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="implementation-blueprint-dell-pro-max-mobile-build-plan">
+<span id="implementation-blueprint--dell-pro-max-mobile-build-plan"></span><h1>Implementation Blueprint &amp; Dell Pro Max Mobile Build Plan<a class="headerlink" href="#implementation-blueprint-dell-pro-max-mobile-build-plan" title="Link to this heading">#</a></h1>
+<p>This page provides the complete engineering specification, modular Design Skill Library contract, licensed Adobe Creative Cloud connector protocol, open Remotion/NVENC pipeline, and 7-milestone production build roadmap for <strong>FrameCraft</strong> on a <strong>Dell Pro Max 16 / 18 Plus Mobile (NVIDIA RTX PRO 5000, 24 GB VRAM)</strong> (mirrored for coding agents in root <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>).</p>
 <section id="connected-hackathon-trilogy-100-standalone-repos">
 <h2>Connected Hackathon Trilogy (100% Standalone Repos)<a class="headerlink" href="#connected-hackathon-trilogy-100-standalone-repos" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Entry</p></th>
 <th class="head text-left"><p>Repository</p></th>
-<th class="head text-left"><p>Dell Workstation &amp; Model</p></th>
+<th class="head text-left"><p>Dell Workstation &amp; Local Model</p></th>
 <th class="head text-left"><p>Role in Closed-Loop Story</p></th>
 </tr>
 </thead>
@@ -523,24 +524,24 @@
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>2</strong></p></td>
 <td class="text-left"><p><a class="reference external" href="https://github.com/trushant05/rapidprototyper">RapidPrototyper</a></p></td>
-<td class="text-left"><p><strong>Dell Pro Precision GB10</strong> (128 GB Unified) · <code class="docutils literal notranslate"><span class="pre">Qwen</span> <span class="pre">3.8</span> <span class="pre">27B</span></code></p></td>
+<td class="text-left"><p><strong>Dell Pro Precision with GB10</strong> (128 GB Unified) · <code class="docutils literal notranslate"><span class="pre">Qwen</span> <span class="pre">3.8</span> <span class="pre">27B</span></code></p></td>
 <td class="text-left"><p>Generates voice-to-CAD timelapse &amp; Bambu Lab P2S 3×SFP + 3×SC print-bed clips.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>3 (This Repo)</strong></p></td>
 <td class="text-left"><p><a class="reference external" href="https://github.com/trushant05/framecraft">FrameCraft</a></p></td>
-<td class="text-left"><p><strong>Dell Pro Max Mobile</strong> · RTX PRO 5000 (24 GB) · <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code></p></td>
-<td class="text-left"><p>Edits raw footage into polished <code class="docutils literal notranslate"><span class="pre">16:9</span></code> YouTube &amp; <code class="docutils literal notranslate"><span class="pre">9:16</span></code> Instagram Reels videos locally via Adobe CC or Remotion/NVENC.</p></td>
+<td class="text-left"><p><strong>Dell Pro Max 16 / 18 Plus</strong> · RTX PRO 5000 (24 GB) · <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code></p></td>
+<td class="text-left"><p>Edits raw footage into polished <code class="docutils literal notranslate"><span class="pre">16:9</span></code> YouTube &amp; <code class="docutils literal notranslate"><span class="pre">9:16</span></code> Instagram Reels videos locally via licensed Adobe CC or Remotion/NVENC.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="note admonition">
-<p class="admonition-title">Standalone Guarantee</p>
-<p><strong>FrameCraft</strong> requires zero Adobe license, zero external cloud APIs, and zero sibling repositories in <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">sim</span> <span class="pre">--backend</span> <span class="pre">open</span></code>: <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/smoke_test.sh</span></code> synthesizes sample A-roll, detects silences, validates Reels safe zones, exports valid Premiere XML + AE JSX, and renders real playable <code class="docutils literal notranslate"><span class="pre">16:9</span></code> and <code class="docutils literal notranslate"><span class="pre">9:16</span></code> MP4s.</p>
+<p class="admonition-title">Standalone &amp; Judging Compliance</p>
+<p><strong>FrameCraft</strong> requires zero Adobe license, zero external cloud APIs, and zero sibling repositories in <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">sim</span> <span class="pre">--backend</span> <span class="pre">open</span></code>: <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/smoke_test.sh</span></code> synthesizes sample A-roll, detects silences, validates Reels safe zones, exports valid Premiere XML + AE JSX, and renders real playable <code class="docutils literal notranslate"><span class="pre">16:9</span></code> and <code class="docutils literal notranslate"><span class="pre">9:16</span></code> MP4s. On the <strong>Dell Pro Max Mobile</strong>, <strong>Perplexity Portable Computer (<code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>)</strong> drives the full local studio at <strong>0 cloud credits</strong>.</p>
 </div>
 </section>
-<section id="modular-6-skill-design-library-skills-skill-md">
-<span id="modular-6-skill-design-library-skillsskillmd"></span><h2>Modular 6-Skill Design Library (<code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code>)<a class="headerlink" href="#modular-6-skill-design-library-skills-skill-md" title="Link to this heading">#</a></h2>
+<section id="extensible-modular-design-skill-library-skills-skill-md">
+<span id="extensible-modular-design-skill-library-skillsskillmd"></span><h2>Extensible Modular Design Skill Library (<code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code>)<a class="headerlink" href="#extensible-modular-design-skill-library-skills-skill-md" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Skill</p></th>
@@ -555,7 +556,7 @@
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">editorial-director</span></code></strong></p></td>
 <td class="text-left"><p>Narrative pacing &amp; structure</p></td>
-<td class="text-left"><p>Hook → Problem → Proof → Payoff, silence jump-cutting (<code class="docutils literal notranslate"><span class="pre">-35</span> <span class="pre">dB</span></code> / <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0.45</span> <span class="pre">s</span></code>), J/L-cut overlaps, safe zones.</p></td>
+<td class="text-left"><p>Hook → Problem → Proof → Payoff, silence jump-cutting (<code class="docutils literal notranslate"><span class="pre">-30</span> <span class="pre">dB</span></code> / <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0.45</span> <span class="pre">s</span></code>), J/L-cut overlaps, safe zones.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">kinetic-typography</span></code></strong></p></td>
 <td class="text-left"><p>Word-level caption styling</p></td>
@@ -567,41 +568,60 @@
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">color-and-sound</span></code></strong></p></td>
 <td class="text-left"><p>Broadcast finishing</p></td>
-<td class="text-left"><p>EBU R128 <code class="docutils literal notranslate"><span class="pre">-14</span> <span class="pre">LUFS</span></code> <code class="docutils literal notranslate"><span class="pre">loudnorm</span></code>, <code class="docutils literal notranslate"><span class="pre">-18</span> <span class="pre">dB</span></code> sidechain music ducking, dark technical LUT presets.</p></td>
+<td class="text-left"><p>EBU R128 <code class="docutils literal notranslate"><span class="pre">-14</span> <span class="pre">LUFS</span></code> <code class="docutils literal notranslate"><span class="pre">loudnorm</span></code>, <code class="docutils literal notranslate"><span class="pre">-18</span> <span class="pre">dB</span></code> sidechain music ducking, <code class="docutils literal notranslate"><span class="pre">.cube</span></code> LUT &amp; dark technical grades.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">adobe-bridge</span></code></strong></p></td>
 <td class="text-left"><p>Licensed Adobe CC handoff</p></td>
-<td class="text-left"><p>Premiere Pro <code class="docutils literal notranslate"><span class="pre">xmeml</span> <span class="pre">v4</span></code> XML + UXP panel polling <code class="docutils literal notranslate"><span class="pre">/api/adobe/queue</span></code>; After Effects <code class="docutils literal notranslate"><span class="pre">.jsx</span></code> + <code class="docutils literal notranslate"><span class="pre">aerender</span></code> MOGRT rendering.</p></td>
+<td class="text-left"><p>Premiere Pro <code class="docutils literal notranslate"><span class="pre">xmeml</span> <span class="pre">v4</span></code> XML + UXP v25+ panel; two-stage After Effects <code class="docutils literal notranslate"><span class="pre">.jsx</span> <span class="pre">-&gt;</span> <span class="pre">.aep</span> <span class="pre">-&gt;</span> <span class="pre">aerender</span></code> pipeline.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Planned Personal Skills</strong> <em>(Milestone 3)</em></p></td>
+<td class="text-left"><p>Full personal creator studio</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">b-roll-director</span></code>, <code class="docutils literal notranslate"><span class="pre">sfx-foley</span></code>, <code class="docutils literal notranslate"><span class="pre">camera-reframe</span></code>, <code class="docutils literal notranslate"><span class="pre">brand-kit</span></code>, plus local <code class="docutils literal notranslate"><span class="pre">assets/{mogrt,luts,sfx}/</span></code> discovery.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="dual-backend-integration-specification">
-<h2>Dual Backend Integration Specification<a class="headerlink" href="#dual-backend-integration-specification" title="Link to this heading">#</a></h2>
+<section id="dual-backend-protocol-safe-zone-matrix">
+<span id="dual-backend-protocol--safe-zone-matrix"></span><h2>Dual Backend Protocol &amp; Safe-Zone Matrix<a class="headerlink" href="#dual-backend-protocol-safe-zone-matrix" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Layer</p></th>
+<th class="head text-left"><p>Target / Interface</p></th>
+<th class="head text-left"><p>Engineering &amp; Safety Requirement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Licensed Adobe Premiere Pro</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">premiere_sequence_*.xml</span></code> (<code class="docutils literal notranslate"><span class="pre">xmeml</span> <span class="pre">v4</span></code>) + <code class="docutils literal notranslate"><span class="pre">adobe/premiere-uxp/</span></code></p></td>
+<td class="text-left"><p>Runs natively on Windows 11 (Dell Pro Max Mobile) or macOS; UXP panel polls <code class="docutils literal notranslate"><span class="pre">/api/adobe/queue</span></code>, imports XML, writes color-coded beat markers, places <code class="docutils literal notranslate"><span class="pre">.mogrt</span></code> templates on <code class="docutils literal notranslate"><span class="pre">V3</span></code>, and posts status to <code class="docutils literal notranslate"><span class="pre">/api/adobe/status</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Licensed Adobe After Effects</strong></p></td>
+<td class="text-left"><p>Two-stage <code class="docutils literal notranslate"><span class="pre">AfterFX</span> <span class="pre">-r</span> <span class="pre">&lt;jsx&gt;</span></code> → <code class="docutils literal notranslate"><span class="pre">aerender</span> <span class="pre">-project</span> <span class="pre">&lt;aep&gt;</span></code></p></td>
+<td class="text-left"><p>Stage 1 builds comp, binds <code class="docutils literal notranslate"><span class="pre">FRAMECRAFT_MOGRT_DIR</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">FRAMECRAFT_LUT_DIR</span></code>, and saves <code class="docutils literal notranslate"><span class="pre">.aep</span></code>; Stage 2 invokes headless <code class="docutils literal notranslate"><span class="pre">aerender</span></code> strictly behind <code class="docutils literal notranslate"><span class="pre">--confirm</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Open FFmpeg NVENC &amp; Remotion</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">drivers/open_render.py</span></code> + <code class="docutils literal notranslate"><span class="pre">remotion/</span></code></p></td>
+<td class="text-left"><p>Auto-selects <code class="docutils literal notranslate"><span class="pre">h264_nvenc</span></code> on RTX PRO 5000 (<code class="docutils literal notranslate"><span class="pre">libx264</span></code> fallback), composites Remotion 60 fps spring-physics overlays, <code class="docutils literal notranslate"><span class="pre">V2</span></code> B-roll, <code class="docutils literal notranslate"><span class="pre">A3</span></code> SFX, and <code class="docutils literal notranslate"><span class="pre">.cube</span></code> <code class="docutils literal notranslate"><span class="pre">lut3d</span></code> grading.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Safe-Zone &amp; Mastering Gate</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">motion_spec.py</span></code></p></td>
+<td class="text-left"><p>Enforces <code class="docutils literal notranslate"><span class="pre">9:16</span></code> (<code class="docutils literal notranslate"><span class="pre">1080</span> <span class="pre">×</span> <span class="pre">1920</span></code>) Instagram Reels blocked margins (<code class="docutils literal notranslate"><span class="pre">top</span> <span class="pre">250</span> <span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span> <span class="pre">380</span> <span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">right</span> <span class="pre">140</span> <span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">left</span> <span class="pre">60</span> <span class="pre">px</span></code>) with <code class="docutils literal notranslate"><span class="pre">--auto-fix</span></code>, <code class="docutils literal notranslate"><span class="pre">-14</span> <span class="pre">LUFS</span></code> loudness, and <code class="docutils literal notranslate"><span class="pre">-18</span> <span class="pre">dB</span></code> sidechain ducking.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="milestone-dell-pro-max-mobile-build-roadmap">
+<span id="7-milestone-dell-pro-max-mobile-build-roadmap"></span><h2>7-Milestone Dell Pro Max Mobile Build Roadmap<a class="headerlink" href="#milestone-dell-pro-max-mobile-build-roadmap" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p><strong>Licensed Adobe Creative Cloud (<code class="docutils literal notranslate"><span class="pre">--backend</span> <span class="pre">adobe</span></code>):</strong></p>
-<ul class="simple">
-<li><p><strong>Premiere Pro:</strong> Import generated <code class="docutils literal notranslate"><span class="pre">premiere_sequence_*.xml</span></code> directly (<code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">→</span> <span class="pre">Import</span></code>) or load <code class="docutils literal notranslate"><span class="pre">adobe/premiere-uxp/</span></code> via Adobe UXP Developer Tool (Premiere v25+) to stream commands from the local bridge queue.</p></li>
-<li><p><strong>After Effects:</strong> Execute generated <code class="docutils literal notranslate"><span class="pre">after_effects_*.jsx</span></code> (or standalone <code class="docutils literal notranslate"><span class="pre">adobe/after-effects/apply_motion_spec.jsx</span></code>) to mutate Essential Graphics / text / MOGRT comps, then render headlessly via <code class="docutils literal notranslate"><span class="pre">aerender</span></code> (<code class="docutils literal notranslate"><span class="pre">ADOBE_AERENDER_BIN</span></code> in <code class="docutils literal notranslate"><span class="pre">.env</span></code>, gated behind <code class="docutils literal notranslate"><span class="pre">--confirm</span></code>).</p></li>
-</ul>
-</li>
-<li><p><strong>Open Local Renderer &amp; Remotion Studio (<code class="docutils literal notranslate"><span class="pre">--backend</span> <span class="pre">open</span></code>):</strong></p>
-<ul class="simple">
-<li><p><strong>FFmpeg NVENC (<code class="docutils literal notranslate"><span class="pre">drivers/open_render.py</span></code>):</strong> Auto-detects <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> + <code class="docutils literal notranslate"><span class="pre">h264_nvenc</span></code> on RTX PRO 5000 with transparent <code class="docutils literal notranslate"><span class="pre">libx264</span></code> fallback and dynamic filter probing (<code class="docutils literal notranslate"><span class="pre">ass</span></code>, <code class="docutils literal notranslate"><span class="pre">drawtext</span></code>, <code class="docutils literal notranslate"><span class="pre">sidechaincompress</span></code>, <code class="docutils literal notranslate"><span class="pre">loudnorm</span></code>).</p></li>
-<li><p><strong>Remotion v4 (<code class="docutils literal notranslate"><span class="pre">remotion/</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">src/Root.tsx</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">src/FrameCraftComp.tsx</span></code> read <code class="docutils literal notranslate"><span class="pre">motion_spec.json</span></code> directly for React/TypeScript spring-physics motion graphics.</p></li>
-</ul>
-</li>
-<li><p><strong>Instagram Reels Safe-Zone Invariants (<code class="docutils literal notranslate"><span class="pre">motion_spec.py</span></code>):</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">9:16</span></code> (<code class="docutils literal notranslate"><span class="pre">1080</span> <span class="pre">×</span> <span class="pre">1920</span></code>) blocked margins: <code class="docutils literal notranslate"><span class="pre">top</span> <span class="pre">250</span> <span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span> <span class="pre">380</span> <span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">right</span> <span class="pre">140</span> <span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">left</span> <span class="pre">60</span> <span class="pre">px</span></code>. <code class="docutils literal notranslate"><span class="pre">--auto-fix</span></code> clamps any colliding caption or overlay cleanly into the safe region.</p></li>
-</ul>
-</li>
-<li><p><strong>Separate Web Studio Polish Track:</strong></p>
-<ul class="simple">
-<li><p>Dedicated interactive timeline UI refinements (<code class="docutils literal notranslate"><span class="pre">src/framecraft/webapp.py</span></code>, including stacking concurrent <code class="docutils literal notranslate"><span class="pre">V3</span> <span class="pre">Motion</span> <span class="pre">GFX</span></code> clips onto non-overlapping sub-lanes) are documented in <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> for separate implementation.</p></li>
-</ul>
-</li>
+<li><p><strong>Dell Pro Max Mobile Bring-Up &amp; Perplexity Portable Computer:</strong> Verify RTX PRO 5000 (<code class="docutils literal notranslate"><span class="pre">24</span> <span class="pre">GB</span></code>, <code class="docutils literal notranslate"><span class="pre">h264_nvenc</span></code>), Pixi (<code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">adobe</span></code>, <code class="docutils literal notranslate"><span class="pre">remotion</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>), install Perplexity Portable Computer (<code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>), and test <code class="docutils literal notranslate"><span class="pre">skills/framecraft/SKILL.md</span></code>.</p></li>
+<li><p><strong>GPU Media Intelligence &amp; Smart <code class="docutils literal notranslate"><span class="pre">9:16</span></code> Auto-Reframe (<code class="docutils literal notranslate"><span class="pre">ingest.py</span></code>):</strong> Add CUDA <code class="docutils literal notranslate"><span class="pre">faster-whisper</span></code> (<code class="docutils literal notranslate"><span class="pre">large-v3-turbo</span></code>, <code class="docutils literal notranslate"><span class="pre">word_timestamps=True</span></code>), filler-word flagging, FFmpeg <code class="docutils literal notranslate"><span class="pre">scdet</span></code> scene cuts, OpenCV/MediaPipe subject auto-reframe tracking, and multi-clip B-roll ingest.</p></li>
+<li><p><strong>Personal Design Skill &amp; Asset Ecosystem (<code class="docutils literal notranslate"><span class="pre">skills/</span></code>, <code class="docutils literal notranslate"><span class="pre">assets/</span></code>):</strong> Add <code class="docutils literal notranslate"><span class="pre">b-roll-director</span></code>, <code class="docutils literal notranslate"><span class="pre">sfx-foley</span></code>, <code class="docutils literal notranslate"><span class="pre">camera-reframe</span></code>, and <code class="docutils literal notranslate"><span class="pre">brand-kit</span></code> skills plus local <code class="docutils literal notranslate"><span class="pre">assets/{mogrt,luts,sfx}/</span></code> discovery and <code class="docutils literal notranslate"><span class="pre">/api/skills/reload</span></code>.</p></li>
+<li><p><strong>Full Licensed Adobe CC Connector (<code class="docutils literal notranslate"><span class="pre">adobe/</span></code>, <code class="docutils literal notranslate"><span class="pre">exporters/</span></code>, <code class="docutils literal notranslate"><span class="pre">adobe_bridge.py</span></code>):</strong> Implement two-stage After Effects <code class="docutils literal notranslate"><span class="pre">.jsx</span> <span class="pre">-&gt;</span> <span class="pre">.aep</span> <span class="pre">-&gt;</span> <span class="pre">aerender</span></code> automation and real Premiere Pro v25+ UXP DOM actions + status callbacks.</p></li>
+<li><p><strong>Studio-Quality Open Renderer (<code class="docutils literal notranslate"><span class="pre">remotion/</span></code> + <code class="docutils literal notranslate"><span class="pre">open_render.py</span></code>):</strong> Wire <code class="docutils literal notranslate"><span class="pre">--backend</span> <span class="pre">remotion</span></code> hybrid alpha compositing over NVENC video with <code class="docutils literal notranslate"><span class="pre">V2</span></code> B-roll, <code class="docutils literal notranslate"><span class="pre">A3</span></code> SFX cues, <code class="docutils literal notranslate"><span class="pre">lut3d</span></code> <code class="docutils literal notranslate"><span class="pre">.cube</span></code> grading, and Obsidian palette tokens.</p></li>
+<li><p><strong>Production Obsidian Creator NLE Web Studio (<code class="docutils literal notranslate"><span class="pre">webapp.py</span></code>):</strong> Stack concurrent <code class="docutils literal notranslate"><span class="pre">V3</span> <span class="pre">Motion</span> <span class="pre">GFX</span></code> clips onto non-overlapping sub-lanes, add synced HTML5 <code class="docutils literal notranslate"><span class="pre">&lt;video&gt;</span></code> player with live safe-zone mask overlay, drag-to-trim handles, Media Bin, Skill switcher, SSE render progress, and two-step <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> dispatch modal (zero CDNs).</p></li>
+<li><p><strong>Flagship Trilogy Edit, Docs &amp; Submission Pack:</strong> Cut real <code class="docutils literal notranslate"><span class="pre">16:9</span></code> YouTube &amp; <code class="docutils literal notranslate"><span class="pre">9:16</span></code> Reels edits from RapidPrototyper + ReflexGraph raw clips at <strong>0 cloud credits</strong>, capture screenshots &amp; NVENC metrics into <code class="docutils literal notranslate"><span class="pre">docs/</span></code>, and export <code class="docutils literal notranslate"><span class="pre">brief/one_page_brief.pdf</span></code>.</p></li>
 </ol>
 </section>
 </section>
@@ -654,8 +674,9 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connected-hackathon-trilogy-100-standalone-repos">Connected Hackathon Trilogy (100% Standalone Repos)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modular-6-skill-design-library-skills-skill-md">Modular 6-Skill Design Library (<code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code>)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-backend-integration-specification">Dual Backend Integration Specification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extensible-modular-design-skill-library-skills-skill-md">Extensible Modular Design Skill Library (<code class="docutils literal notranslate"><span class="pre">skills/*/SKILL.md</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-backend-protocol-safe-zone-matrix">Dual Backend Protocol &amp; Safe-Zone Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#milestone-dell-pro-max-mobile-build-roadmap">7-Milestone Dell Pro Max Mobile Build Roadmap</a></li>
 </ul>
   </nav></div>
 
@@ -689,7 +710,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>
